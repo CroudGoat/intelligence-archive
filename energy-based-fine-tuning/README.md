@@ -6,10 +6,6 @@
 
 Here, **EBFT** means Energy-Based Fine-Tuning as introduced by Samy Jelassi et al., *Matching Features, Not Tokens: Energy-Based Fine-Tuning of Language Models* (arXiv:2603.12248v2, 16 March 2026). It is a fine-tuning method based on feature matching and on-policy rollouts. It is **not** the same thing as the classic sequence-level energy-based models discussed in `../classic-energy-based-models/`.
 
-## Search-qualified “EBSFT” note
-
-Searches of arXiv (`all:"EBSFT"`, `all:"EB-SFT"`, and `all:"energy-based supervised"`), GitHub, and the web did **not find a primary source using the exact term “EBSFT” in these searches**. This is a search-qualified negative result, not a claim that no such method could exist. The verified method in this space is EBFT; “EBSFT” should not be presented as an established alternative name.
-
 ## Verified objective and frozen feature network
 
 For a context `c` and ground-truth completion `y`, let the trainable generator be `pθ` and let `φ` be a **frozen feature network initialized as a copy of the pretrained model**. The conditional feature-matching loss is
