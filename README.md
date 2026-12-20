@@ -43,7 +43,16 @@ If you’re unsure whether something fits, open an issue first.
 
 ## Status
 
-This archive is in its earliest stage. The repository currently contains the license; content will be added incrementally.  
+Content is added incrementally. Current topic folders include:
+
+- [Language model training benchmarks](language-model-training/) — speedrun, Slowrun, and forward-only Noise, with shared provenance and third-party notices.
+- [Optimization](optimization/) — Muon, zeroth-order methods, DUST, ANVIL, and step-efficient training benchmarks.
+- [Pretraining data sanitization](pretraining-data-sanitization/) and [data mixing](pretraining-data-mixing/).
+- [RL task generation](rl-task-generation/) and [agentic environments](agentic-environments/).
+- [Activation steering](activation-steering/), [energy-based fine-tuning](energy-based-fine-tuning/), and [classic energy-based models](classic-energy-based-models/).
+- [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
+
+Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
 Expect continuous updates. Watch the repository or follow [@EmperoAI](https://x.com/EmperoAI) for announcements.
 
