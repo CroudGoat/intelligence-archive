@@ -1,127 +1,41 @@
-# Inference Systems — Batching, Paging, Caching, and Disaggregation
+# Inference systems — scheduling, KV cache, and decoding
 
-*Archive note: original synthesis for the Intelligence Archive,
-2026-12-20. No upstream code is vendored; see `PROVENANCE.md`.
-Model names (Qwen3.8, Kimi K3) are used only as scale examples.*
+*Corrected contribution for PR #18 (`refs/pull/18/head`, commit `593de181d41684ac5e57a5e01cf90a75ffcb9236`). This is a general serving-systems topic, not a model-specific capacity or pricing guide. See [large-scale MoE](../large-scale-moe/README.md) for EP/MLA and parallelism, [quantization](../quantization/README.md) for precision, and [serving economics](../serving-economics/README.md) for cost and goodput. No upstream code or model artifacts are vendored.*
 
-Serving a 2T-class MoE is mostly a scheduling and memory problem:
-the weights fit in HBM only by sharding them across many GPUs, and
-every token generated requires reading the active experts'
-weights. The techniques below are engine-level (vLLM, SGLang,
-TensorRT-LLM) and apply regardless of which 2T model is loaded.
+## Scheduling and batching
 
-## Continuous batching
+Continuous, or iteration-level, batching rebuilds the active batch after each forward pass and admits requests as capacity becomes available. It avoids holding a fixed request batch until every request finishes, but it does not by itself eliminate prefill/decode interference.
 
-Iteration-level scheduling: rebuild the batch after every forward
-pass, admitting new requests as slots free up, instead of holding a
-fixed request batch until all finish (Orca, OSDI '22). TensorRT-LLM
-calls this in-flight batching. Orca reported **36.9× throughput**
-vs. FasterTransformer at the same latency (GPT-3 175B). This is
-the single most important scheduling change in modern engines.
+Orca reported **36.9× throughput** relative to FasterTransformer at the same latency for its GPT-3 175B evaluation. That is a paper-specific result, not a universal engine multiplier. Chunked prefill is a related scheduling mechanism: long prefills are divided into token-budgeted chunks and can be coalesced with decodes. Sarathi-Serve reported **2.6×** on Mistral-7B and up to **5.6×** on Falcon-180B with pipeline parallelism under tail-latency constraints; the results depend on the workload and scheduling policy.
 
-## Paged attention and radix-tree caching
+## Paged KV allocation and prefix reuse
 
-- **PagedAttention** (vLLM, arXiv:2309.06180): KV cache in
-  fixed-size, non-contiguous blocks allocated on demand, with
-  block-granularity sharing (copy-on-write). Pre-paging systems
-  wasted **60–80%** of KV memory to fragmentation; paging cuts
-  waste to **<4%**, giving **2–4× throughput** vs.
-  FasterTransformer/Orca at the same latency.
-- **RadixAttention** (SGLang, arXiv:2312.07104): a radix tree maps
-  token sequences to KV tensors, retained after requests finish
-  for prefix reuse, with LRU leaf-first eviction and
-  cache-aware scheduling (longest-shared-prefix first). Reported
-  **up to 6.4× throughput, 3.7× lower latency**; prefix hit rates
-  50–99%.
+PagedAttention allocates KV cache in fixed-size, non-contiguous blocks on demand. Block sharing and copy-on-write can reduce fragmentation and make cache sharing possible. The PagedAttention paper reports **2–4× throughput** relative to FasterTransformer/Orca at equal latency in its evaluation; those numbers should not be transferred to a different engine or workload without a new measurement.
 
-## Prefix caching
+Prefix caching reuses KV tensors for a shared prompt prefix, skipping redundant prefill work. Implementations include vLLM automatic prefix caching and SGLang RadixAttention. RadixAttention organizes cached prefixes as a radix tree and adds cache-aware scheduling and eviction; it is not interchangeable with every engine's prefix-cache implementation.
 
-Cache KV blocks of processed prompts and reuse them on shared
-prefixes, skipping redundant prefill. vLLM uses hash-based
-block caching (full blocks only); RadixAttention is the
-tree-generalized form. Prefill is compute-heavy, so reuse cuts
-both time-to-first-token and prefill FLOPs. (No vLLM-specific
-speedup number was verified; use SGLang's numbers only.)
+The SGLang paper reports **up to 6.4× throughput and up to 3.7× lower latency** for the **SGLang system** across its evaluated workloads. The paper attributes the end-to-end result to several mechanisms together—KV-cache reuse, intra-program parallelism, and faster constrained decoding. These figures must therefore **not** be attributed to RadixAttention alone or presented as a RadixAttention-only ablation.
 
-## Chunked prefill
+Prefix reuse can reduce TTFT and prefill FLOPs, but its value depends on the actual prefix hit rate. A cache implementation's flags, eviction policy, and retention behavior are version-specific; the pinned documentation is listed in [PROVENANCE.md](PROVENANCE.md).
 
-Split prefills into token-budgeted chunks coalesced with ongoing
-decodes in the same batch, decode-first (stall-free) scheduling
-(Sarathi-Serve, arXiv:2403.02310). Prefill saturates compute
-around 512 tokens while decode is memory-bound; prefill-priority
-schedulers let long prefills stall decodes for seconds. Sarathi
-reported **2.6–5.6× throughput** under tail-latency constraints.
-vLLM V1 defaults to chunked, decode-prioritised prefill.
+## Speculative and multi-token decoding
 
-## Speculative decoding
+Speculative decoding uses a draft to propose tokens and the target model to verify them. With the appropriate rejection-sampling procedure, verification preserves the target distribution. Draft acceptance, verification cost, batch size, and whether decoding is memory-bound determine whether the approach helps.
 
-A small draft model proposes k tokens; the target verifies them
-in one parallel forward pass; rejection sampling preserves the
-exact target distribution (Leviathan et al., arXiv:2211.17192 —
-**2–3×** on T5-XXL; Chen et al., arXiv:2302.01318 — **2–2.5×** on
-Chinchilla 70B). Best for low/medium batch, memory-bound,
-latency-sensitive serving.
-
-- **EAGLE** (arXiv:2401.15077): autoregresses on second-to-top-
-  layer features. **2.7–3.5× latency, 2× throughput** (LLaMA2-Chat
-  70B). Verified in vLLM, SGLang, and TensorRT-LLM docs.
-- **Medusa** (arXiv:2401.10774): extra decoding heads predict
-  future tokens in parallel with tree-attention verification
-  (Medusa-1 >2.2× lossless; Medusa-2 2.3–3.6×). Paper-only in
-  the docs fetched — engine support unverified.
-- Trained multi-token prediction (MTP) heads, as shipped on
-  Qwen3.8 and DeepSeek-V3, are the same idea folded into the
-  model itself: the extra module can be repurposed for
-  speculative decoding. No acceptance/speedup number was verified
-  for either model.
+Medusa uses multiple decoding heads and tree-based verification. The paper's **general Medusa-2 speedup range is 2.3–2.8× across prompt types**. The **3.62×** figure is the paper's **Extraction-category result on Vicuna-7B**, not the general Medusa-2 range. EAGLE and trained multi-token-prediction heads are related approaches, but this note does not assert an acceptance rate, speedup, or engine-support claim without a matching primary evaluation and release pin.
 
 ## Prefill/decode disaggregation
 
-Prefill (compute-intensive) and decode (memory-intensive) run on
-separate GPU pools; KV cache is transferred between them.
-Colocation forces one parallelism plan for both phases and lets
-prefills stall decodes. Reported gains: DistServe
-(arXiv:2401.09670) **7.4× more requests or 12.6× tighter SLOs**;
-Splitwise (arXiv:2311.18677) **1.4× throughput at 20% lower
-cost**; Mooncake (arXiv:2407.00079) **up to 525% throughput
-(simulated), Kimi +75% requests** (real workloads). Supported by
-vLLM (XpYd, KV connectors), SGLang (PD, Mooncake/NIXL), and
-TensorRT-LLM. KV-transfer overhead is the main cost; gains are
-largest for long inputs with moderate outputs.
+Prefill and decode have different compute and memory profiles. Disaggregation places them in separate GPU pools and transfers KV state between them. This can isolate the two phases, but it also introduces KV-transfer bandwidth, connector/load-balancing overhead, and a second pool to operate.
 
-## KV cache management
+DistServe, Splitwise, and Mooncake are research systems with workload-specific evaluations. Their throughput, latency, cost, and production claims are not interchangeable; the economic and goodput interpretation is kept in [serving economics](../serving-economics/README.md).
 
-- **Paging**: block allocation on demand; preemption by
-  all-or-nothing eviction per sequence, recovery via CPU-RAM swap
-  or recomputation (vLLM V1 default: recompute).
-- **Eviction**: LRU free queue (vLLM); LRU leaf-first with
-  refcount-locked nodes (SGLang; alternatives `lfu`, `slru`,
-  `priority`, `tlru`, `state_cost`).
-- **FP8 KV cache** (a minor precision step, *not* weight
-  quantization): 8-bit K/V vs. 16-bit BF16 halves per-token KV
-  bytes before scale overhead → more tokens fit → higher
-  throughput and longer context. vLLM: `kv_cache_dtype="fp8"` /
-  `fp8_e4m3` / `fp8_e5m2`, per-tensor or per-head scales.
-  Dequantization must be fused into the attention kernel or
-  throughput collapses.
+## KV management and the precision boundary
 
-## Worked example: what 2T-class serving looks like
+KV management includes block allocation, eviction, recomputation, and offload. Reusing a cached prefix and reducing the bytes needed to store each cached token are different optimizations. FP8 and other KV precision formats are covered in [quantization](../quantization/README.md); MLA's architecture-specific KV reduction is covered in [large-scale MoE](../large-scale-moe/README.md). Halving KV bytes does not automatically imply the same throughput gain: scales, kernel support, eviction, and workload all matter.
 
-Kimi K2's official deploy guide (Moonshot, verified) sets the
-minimum unit at **16 GPUs (H200/H20, 128K context, FP8 weights)**
-with TP16 or DP16+EP, and shows a SGLang prefill/decode
-disaggregation example: 4 prefill nodes (`--tp-size 32
---dp-size 32 --enable-deepep-moe`) + 12 decode nodes
-(`--tp-size 96 --dp-size 96 --deepep-mode low_latency`,
-46,080 max running requests). Qwen3.8 and Kimi K3 cards list
-vLLM, SGLang, and TokenSpeed as compatible engines. At 2.4–2.8T
-parameters, weight memory alone (4.8–5.6 TB in BF16, half in
-FP8) forces exactly this kind of multi-node, expert-parallel
-design — see `scaling-beyond-1-node` and `moe-inference-at-scale`.
+## Evidence limits
 
-## Caveats
-
-- Medusa engine support, SGLang chunked prefill, and EAGLE-3
-  numbers were not verified from primary sources fetched.
-- Doc versions were "latest/developer preview"; stable-release
-  availability of the newest flags may differ.
+- Engine feature support is tied to the exact documentation pins in [PROVENANCE.md](PROVENANCE.md), not to an unversioned `latest` page.
+- Medusa engine support, EAGLE-3 numbers, and a vLLM-specific prefix-caching speedup were not verified and are not claimed here.
+- No verified 2T-class production serving benchmark is asserted in this topic; see the evidence boundary in [large-scale MoE](../large-scale-moe/README.md).
