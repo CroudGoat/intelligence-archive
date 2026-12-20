@@ -1,6 +1,6 @@
 # Provenance — `pretraining-data-sanitization`
 
-## Draft basis and verification scope
+## Source basis and verification scope
 
 - Corrected from [PR #16](https://github.com/empero-org/intelligence-archive/pull/16), `refs/pull/16/head`, commit [`5fc68c00dcf0afb4d467bbe0d6a50b3e9b647fa3`](https://github.com/empero-org/intelligence-archive/commit/5fc68c00dcf0afb4d467bbe0d6a50b3e9b647fa3), especially `pretraining-data-sanitization-mixing/README.md` and its `PROVENANCE.md`.
 - The general contamination-survey material was moved from [PR #17](https://github.com/empero-org/intelligence-archive/pull/17), `refs/pull/17/head`, commit [`737c9e1184140049dff5576084a1a3952281a703`](https://github.com/empero-org/intelligence-archive/commit/737c9e1184140049dff5576084a1a3952281a703).
@@ -23,7 +23,7 @@
 
 ## Verification notes and unresolved sources
 
-- The pinned FineWeb card and paper both state **ODC-By v1.0** and make use subject to the **Common Crawl Terms of Use**. This draft uses the requested wording “ODC-By 1.0 plus Common Crawl Terms of Use”; it does not claim to clear the rights in every underlying crawled document.
+- The pinned FineWeb card and paper both state **ODC-By v1.0** and make use subject to the **Common Crawl Terms of Use**. This note uses the requested wording “ODC-By 1.0 plus Common Crawl Terms of Use”; it does not claim to clear the rights in every underlying crawled document.
 - GPT-3's 13-gram and GPT-4's 50-character definitions are reported here as described by Yang et al.; the primary model reports were not fetched.
 - RedPajama v1 PII/toxicity/licensing specifics and Lee et al.'s deduplication paper remain **unverified**. Previously guessed arXiv IDs that resolved to unrelated papers were discarded.
 - No NuminaMath-CoT decontamination audit was verified. Its Apache-2.0 dataset-card pin is recorded in [rl-task-generation/PROVENANCE.md](../rl-task-generation/PROVENANCE.md); no dataset is vendored.

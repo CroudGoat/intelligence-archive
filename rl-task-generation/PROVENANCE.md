@@ -1,9 +1,9 @@
 # Provenance — `rl-task-generation`
 
-## Draft basis and verification scope
+## Source basis and verification scope
 
 - Corrected from [PR #17](https://github.com/empero-org/intelligence-archive/pull/17), `refs/pull/17/head`, commit [`737c9e1184140049dff5576084a1a3952281a703`](https://github.com/empero-org/intelligence-archive/commit/737c9e1184140049dff5576084a1a3952281a703), path `rl-task-generation/README.md`.
-- On 2026-12-20, the arXiv abstract/version pages and the pinned NuminaMath-CoT dataset card were checked. No models, tasks, verifiers, or datasets were rerun. Detailed method descriptions are attributed to the cited papers and carried forward from the source draft.
+- On 2026-12-20, the arXiv abstract/version pages and the pinned NuminaMath-CoT dataset card were checked. No models, tasks, verifiers, or datasets were rerun. Detailed method descriptions are attributed to the cited papers and carried forward from the source contribution.
 - **Authors' claim (abstract only; not reproduced)** identifies results taken from an abstract. Benchmark counts described only in abstracts are likewise not independently recounted.
 
 ## Sources and pins
@@ -29,7 +29,7 @@ The general contamination survey formerly in this folder is now sourced in [pret
 
 ## Verification notes and unresolved sources
 
-- The pinned NuminaMath-CoT card states `license: apache-2.0` and 859,494 training examples. **Apache-2.0 applies to the linked dataset; no NuminaMath-CoT dataset is vendored in this draft.** No arXiv paper was identified in the source pass, so the card is the pin rather than an unversioned paper citation.
+- The pinned NuminaMath-CoT card states `license: apache-2.0` and 859,494 training examples. **Apache-2.0 applies to the linked dataset; no NuminaMath-CoT dataset is vendored in this note.** No arXiv paper was identified in the source pass, so the card is the pin rather than an unversioned paper citation.
 - Heimdall's “nearly half” statement is an abstract-only authors' claim about its prototype pipeline, not an independent dataset-wide audit.
 - No NuminaMath-CoT decontamination audit was verified. Potential benchmark overlap remains unresolved; see the sanitization folder for general contamination methods.
 - Verifiable-reward-specific reward hacking was not verified. Coste et al. concern learned RLHF **proxy** rewards, not a demonstration of execution/proof-reward hacking.

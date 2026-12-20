@@ -1,6 +1,6 @@
 # Pretraining Data Sanitization
 
-*Archive note: corrected draft derived from PR #16 (`refs/pull/16/head`) and the contamination-survey material from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for pins and verification limits.*
+*Archive note: corrected contribution derived from PR #16 (`refs/pull/16/head`) and the contamination-survey material from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for pins and verification limits.*
 
 This folder covers FineWeb, decontamination, PII, toxicity, licensing, and contamination. Domain-mixture optimization is covered separately in [pretraining-data-mixing](../pretraining-data-mixing/README.md); task-generation and agentic-benchmark applications are cross-linked at the end rather than repeated here.
 

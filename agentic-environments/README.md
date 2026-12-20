@@ -1,6 +1,6 @@
 # Agentic Environments
 
-*Archive note: corrected draft derived from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for exact source and repository pins.*
+*Archive note: corrected contribution derived from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for exact source and repository pins.*
 
 This folder covers SWE-bench, SWE-Gym, SWE-smith, WebArena, OSWorld, and AgentBench. Verifiable-reward methods and synthetic task generators are in [rl-task-generation](../rl-task-generation/README.md); general contamination discussion is in [pretraining-data-sanitization](../pretraining-data-sanitization/README.md).
 

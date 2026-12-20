@@ -1,6 +1,6 @@
 # Provenance — `pretraining-data-mixing`
 
-## Draft basis and verification scope
+## Source basis and verification scope
 
 - Corrected from [PR #16](https://github.com/empero-org/intelligence-archive/pull/16), `refs/pull/16/head`, commit [`5fc68c00dcf0afb4d467bbe0d6a50b3e9b647fa3`](https://github.com/empero-org/intelligence-archive/commit/5fc68c00dcf0afb4d467bbe0d6a50b3e9b647fa3), path `pretraining-data-sanitization-mixing/README.md`.
 - On 2026-12-20, the arXiv abstract/version pages and selected full-text HTML for the four papers below were checked. No training runs were reproduced.
@@ -18,7 +18,7 @@
 
 ## Verification notes and unresolved sources
 
-- The source draft records two corrected arXiv IDs: DoReMi is **2305.10429**, not 2305.10425 (SLiC-HF); Data Mixing Laws is **2403.16952**, not 2403.16973 (VoiceCraft).
+- The source contribution records two corrected arXiv IDs: DoReMi is **2305.10429**, not 2305.10425 (SLiC-HF); Data Mixing Laws is **2403.16952**, not 2403.16973 (VoiceCraft).
 - RegMix's 1M value refers to **parameters per proxy model**, not tokens; each of the 512 proxy models was trained for 1B tokens.
 - Author labels were checked against arXiv metadata: Ye et al. for Data Mixing Laws, Qian Liu et al. for RegMix, and Shen et al. for SlimPajama-DC.
 - The SlimPajama-627B-DC Hugging Face dataset API returned HTTP 401 during this pass. No dataset revision, card license, or dataset contents were verified; only paper-level claims are included, and no dataset is vendored.

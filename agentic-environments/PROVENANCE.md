@@ -1,6 +1,6 @@
 # Provenance — `agentic-environments`
 
-## Draft basis and verification scope
+## Source basis and verification scope
 
 - Corrected from [PR #17](https://github.com/empero-org/intelligence-archive/pull/17), `refs/pull/17/head`, commit [`737c9e1184140049dff5576084a1a3952281a703`](https://github.com/empero-org/intelligence-archive/commit/737c9e1184140049dff5576084a1a3952281a703), path `rl-task-generation/README.md`.
 - On 2026-12-20, arXiv abstract/version pages and selected pinned repository/project pages were checked. No agents, environments, or benchmarks were rerun.
