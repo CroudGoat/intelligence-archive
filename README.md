@@ -50,6 +50,7 @@ Content is added incrementally. Current topic folders include:
 - [Pretraining data sanitization](pretraining-data-sanitization/) and [data mixing](pretraining-data-mixing/).
 - [RL task generation](rl-task-generation/) and [agentic environments](agentic-environments/).
 - [Activation steering](activation-steering/), [energy-based fine-tuning](energy-based-fine-tuning/), and [classic energy-based models](classic-energy-based-models/).
+- [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
