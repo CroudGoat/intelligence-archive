@@ -52,6 +52,7 @@ Content is added incrementally. Current topic folders include:
 - [Activation steering](activation-steering/), [energy-based fine-tuning](energy-based-fine-tuning/), and [classic energy-based models](classic-energy-based-models/).
 - [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
+- [Latent feedback](latent-feedback/), [looped and recurrent transformers](looped-transformers/), and [YOCO and cross-layer KV-cache sharing](yoco/) — consolidated research notes, implementation provenance, and original examples.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
