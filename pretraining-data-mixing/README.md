@@ -1,6 +1,6 @@
 # Pretraining Data Mixing
 
-*Archive note: corrected draft derived from PR #16 (`refs/pull/16/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for source pins and unresolved issues.*
+*Archive note: corrected contribution derived from PR #16 (`refs/pull/16/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for source pins and unresolved issues.*
 
 This folder is limited to selecting pretraining-domain mixtures: DoReMi, Data Mixing Laws, RegMix, and SlimPajama-DC. Document cleaning, deduplication scope, PII, toxicity, licensing, and contamination are covered in [pretraining-data-sanitization](../pretraining-data-sanitization/README.md).
 

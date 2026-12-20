@@ -2,7 +2,7 @@
 
 Corrected contribution for PR #24 (`refs/pull/24/head`, commit `d8cf665be903672e501e7fe4c2b7c071768aff3b`). Original notes; no upstream code, datasets, weights, checkpoints, or model artifacts are vendored. Primary sources and publisher records were checked against the links below.
 
-## Verified sources used in the draft
+## Verified sources used in this note
 
 | Use | Exact citation | Version / license / verification notes from the audit |
 |---|---|---|
@@ -15,7 +15,7 @@ Corrected contribution for PR #24 (`refs/pull/24/head`, commit `d8cf665be903672e
 | Cloze modeling / scoring / reranking | Kevin Clark, Minh-Thang Luong, Quoc V. Le, and Christopher D. Manning, *Pre-Training Transformers as Energy-Based Cloze Models* | arXiv:2012.08561**v1**: <https://arxiv.org/abs/2012.08561v1>; EMNLP 2020: <https://aclanthology.org/2020.emnlp-main.20/>. **ArXiv non-exclusive; ACL published version CC BY 4.0.** Electric is cloze/scoring/reranking, not the same as preference/reward models. |
 | General EBM background only | Anna Dawid and Yann LeCun, *Introduction to Latent Variable Energy-Based Models: A Path Towards Autonomous Machine Intelligence* | arXiv:2306.02572**v1**: <https://arxiv.org/abs/2306.02572v1>; DOI: <https://doi.org/10.1088/1742-5468/ad292b>. **arXiv CC BY 4.0.** This is a **general EBM survey, not a text-specific survey**. |
 
-Repository links are supplied for attribution. The audit supplied a commit pin for the EBFT repository in the sibling draft, but did not supply commit pins for the classic-method repositories; none are inferred here.
+Repository links are supplied for attribution. The audit supplied a commit pin for the EBFT repository in the sibling EBFT note, but did not supply commit pins for the classic-method repositories; none are inferred here.
 
 ## Deferred items — not used for methodological claims
 

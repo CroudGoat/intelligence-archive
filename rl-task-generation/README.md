@@ -1,6 +1,6 @@
 # RL Task Generation
 
-*Archive note: corrected draft derived from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for exact pins and verification limits.*
+*Archive note: corrected contribution derived from PR #17 (`refs/pull/17/head`). Original prose; no upstream code, datasets, weights, or other artifacts are vendored. See [PROVENANCE.md](PROVENANCE.md) for exact pins and verification limits.*
 
 This folder covers verifiable-reward RL and synthetic task generation. **Self-Instruct and Self-Rewarding are explicitly non-verifiable** and are separated below. SWE/software/web/desktop agent environments are covered in [agentic-environments](../agentic-environments/README.md); general decontamination and contamination discussion is in [pretraining-data-sanitization](../pretraining-data-sanitization/README.md).
 
@@ -14,7 +14,7 @@ This folder covers verifiable-reward RL and synthetic task generation. **Self-In
 ## Synthetic datasets and task generators
 
 - **OpenMathInstruct-2:** **authors' claim (abstract only; not reproduced):** 14M question–solution pairs from about 600K unique questions; strong-teacher data outperformed equally sized weak-student data, excessive verbosity hurt, and question diversity was crucial. This is **SFT data, not an RL reward source**.
-- **NuminaMath-CoT:** the pinned dataset card reports 859,494 training examples, including cn_k12 (276,591), synthetic_math (167,895), and olympiads (150,581). Its pipeline is OCR → segmentation into problem/solution pairs → translation into English → CoT realignment → final-answer formatting. **NuminaMath-CoT is Apache-2.0, and no dataset is vendored in this archive draft.** No arXiv paper was identified in the source pass; the dataset card is the pinned source instead.
+- **NuminaMath-CoT:** the pinned dataset card reports 859,494 training examples, including cn_k12 (276,591), synthetic_math (167,895), and olympiads (150,581). Its pipeline is OCR → segmentation into problem/solution pairs → translation into English → CoT realignment → final-answer formatting. **NuminaMath-CoT is Apache-2.0, and no dataset is vendored in this archive note.** No arXiv paper was identified in the source pass; the dataset card is the pinned source instead.
 - **Heimdall caution:** **authors' claim (abstract only; not reproduced):** Heimdall's prototype verification pipeline flagged nearly half of NuminaMath synthesis as flawed. This is not an independent, dataset-wide audit and should not be treated as proof that every flagged record is wrong.
 - **STaR:** generate rationales; when answers are wrong, regenerate with the correct answer; fine-tune only on rationales that ultimately produced correct answers; repeat.
 - **ReST:** offline grow-batch RL with dataset reuse, but its experiments focus on machine translation rather than math/code RLVR.
