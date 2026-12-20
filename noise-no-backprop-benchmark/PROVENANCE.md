@@ -5,8 +5,8 @@ Original synthesis; no upstream code copied.
 
 | Claim area | Primary source | Pinned reference |
 |---|---|---|
-| Benchmark definition (37.7M model, 30M FineWeb tokens, one epoch, score on 1,114,112 val predictions), no-backprop rule, tracks, record tables, backprop baselines | qlabs-eng/noise `README.md` | <https://github.com/qlabs-eng/noise> (MIT, per repo API; pushed 2026-12-17) |
-| DUST relationship and context | qlabs-eng/noise `README.md` intro; qlabs-eng/dust | <https://github.com/qlabs-eng/dust> |
+| Benchmark definition (37.7M model, 30M FineWeb tokens, one epoch, score on 1,114,112 val predictions), no-backprop rule, tracks, record tables, backprop baselines | qlabs-eng/noise `README.md` | <https://github.com/qlabs-eng/noise/tree/6e7b5a92b7d05243fe1f49c306cc419ba850aeba> (commit `6e7b5a92b7d05243fe1f49c306cc419ba850aeba`, 2026-12-16; MIT) |
+| DUST relationship and context | qlabs-eng/noise `README.md` intro; qlabs-eng/dust | <https://github.com/qlabs-eng/dust/tree/b20f7c03eac630b6441ba6f254128c1761dc45ad> (MIT) |
 
 ## Verification notes
 
@@ -19,3 +19,10 @@ Original synthesis; no upstream code copied.
   expand abbreviations ("Boost", "Cut", "Gluon") beyond what the
   README states.
 - No training was run for this archive. Upstream license: MIT.
+
+## Contribution rights and reuse
+
+- **Maintainer authorization (2026-12-20):** the existing submission and this corrected provenance update are authorized for contribution under the archive's MITNC-1.0 license.
+- **Scope:** this archive contributes original prose and links. No upstream source code, datasets, weights, checkpoints, or model artifacts are vendored.
+- **Upstream rights:** linked papers, repositories, datasets, and other third-party materials remain under their original licenses and are not relicensed by MITNC-1.0. ArXiv open access is not treated as a reuse license.
+- **Attribution:** preserve the source links, version/commit pins, and license notices in this file and in the linked upstream materials.
