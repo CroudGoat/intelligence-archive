@@ -1,34 +1,32 @@
-# pretrain-index architecture mirror
+# pretrain-index architecture pillar mirror
+
+This directory mirrors a curated subset of technique Markdown entries from [Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index) at commit `43d662b513b47cb68180d7b075171f3bba807f06`.
 
 ## Scope
 
-- **Source repository:** Sudhendra/pretrain-index
-- **Exact source commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
-- **Read-only source clone:** `https://github.com/Sudhendra/pretrain-index/tree/43d662b513b47cb68180d7b075171f3bba807f06`
-- **Pillar:** `architecture`
-- **Assigned categories:** attention-mechanisms, positional-encoding, ffn-activations, moe-routing, subquadratic-hybrids, residual-normalization, memory-and-scaling, initialization-parametrization
-- **Reviewed / mirrored / excluded:** 91 / 91 / 0 Markdown technique files
-- **Mirror layout:** `pretrain-index/architecture/<category>/<filename>` relative to this mirror root; metadata is in `pretrain-index/architecture/`
+| Category | Assigned | Mirrored | Excluded |
+|---|---:|---:|---:|
+| `attention-mechanisms` | 19 | 12 | 7 |
+| `positional-encoding` | 10 | 6 | 4 |
+| `ffn-activations` | 6 | 4 | 2 |
+| `moe-routing` | 13 | 7 | 6 |
+| `subquadratic-hybrids` | 13 | 4 | 9 |
+| `residual-normalization` | 14 | 6 | 8 |
+| `memory-and-scaling` | 11 | 5 | 6 |
+| `initialization-parametrization` | 5 | 2 | 3 |
+| **Total** | **91** | **46** | **45** |
 
-Only the assigned `techniques/<category>/*.md` files were considered. Each was reviewed in full before copying. The mirror preserves filenames and file bytes; it does not copy external papers, figures, datasets, weights, checkpoints, or third-party source artifacts.
+**45 confirmed defective or rights-review entries are excluded.** See [PROVENANCE.md](PROVENANCE.md) for the reasons and complete inventory.
 
-## CC0 and archive notices
+Filenames and category paths are preserved for included entries under `pretrain-index/architecture/<category>/<filename>`. Frontmatter edges are preserved as source metadata and may reference excluded or unmirrored techniques. Only the remaining technique Markdown and its inline/code-fence pseudocode are included. External papers, figures, datasets, weights, checkpoints, and external repository artifacts are not vendored.
 
-The source repository's `LICENSE` dedicates its original content and code to **CC0 1.0 Universal**:
+## Licensing and provenance
 
-- CC0 1.0: <https://creativecommons.org/publicdomain/zero/1.0/>
-- Full legal code: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
+The source repository dedicates its original content and code to **CC0 1.0 Universal** and describes clean-room original synthesis with independent minimal pseudocode. This is a rights basis, not an independent technical or license certification. See [PROVENANCE.md](PROVENANCE.md) for the file inventory, exclusions, and review limits, and [NOTICE.md](NOTICE.md) for the CC0 notice and archive MITNC-1.0 notice/flow-down. Cited external works retain their own licenses.
 
-External URLs retained in technique frontmatter are citations, not vendored external material. The archive's newly written contribution metadata is distributed under **MITNC-1.0**; the CC0 notice and the complete archive MITNC-1.0 notice/flow-down are in [NOTICE.md](NOTICE.md). See [PROVENANCE.md](PROVENANCE.md) for the complete mirrored-file list, review decisions, exclusions, and validation results.
+## Validation
 
-## Validation summary
-
-- 91/91 assigned files reviewed and copied raw-identical to checked-out files and commit-identical after CRLF/LF normalization.
-- 91/91 YAML frontmatter mappings parsed; required fields, IDs, and categories passed.
-- 91/91 Python fenced snippets passed `ast.parse` (syntax only; snippets were not executed).
-- No embedded Markdown images/base64 artifacts or forbidden artifact files were found.
-- Technique files contain no actual local Markdown links after excluding code; metadata local links were also checked and passed.
-- `validate_mirror.py` and the mirror audit both report zero errors.
-- No dependencies were installed and no external artifacts were downloaded.
-
-The complete per-file listing and review limitations are recorded in [PROVENANCE.md](PROVENANCE.md).
+- Mirror integrity: **46/46** included files match after CRLF/LF normalization; **0 content discrepancies**.
+- Frontmatter: **46/46** included entries parsed with the required fields and matching IDs.
+- Fenced Python: **46** included blocks passed syntax compilation; the snippets were not executed.
+- The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.
