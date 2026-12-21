@@ -1,84 +1,85 @@
-# Provenance — precision / low-precision-training
+# Provenance — pretrain-index precision mirror
 
 ## Source and license
 
-- **Source repository:** `Sudhendra/pretrain-index`
+- **Repository:** [Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index)
 - **Exact source commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
-- **Source scope:** every `techniques/low-precision-training/*.md` file at that commit (17 files).
-- **Source license:** **CC0 1.0 Universal**. The source `LICENSE` states that the authors waive copyright and related rights in original content and code to the extent possible under law. Full legal text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/legalcode).
-- **Maintainer authorization:** The source authors' CC0 dedication is the reuse authorization relied on for the original Markdown and inline clean-room pseudocode; no separate maintainer grant or third-party artifact is asserted.
+- **Source license:** CC0 1.0 Universal. The pinned `LICENSE` states that the authors waived copyright and related rights in original content and code under CC0 1.0.
+- **Source methodology:** the pinned `README.md` describes clean-room original synthesis with independent minimal pseudocode and no copy-pasted paper text.
+- **CC0 legal text:** <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
-## Inspection and exclusions
+## Review method and rights decision
 
-All 17 source files were read in full. Each was checked for third-party code, figures, datasets, weights, checkpoints, copied paper text, and unclear licenses. The source README describes the corpus as clean-room original synthesis with independent minimal pseudocode, and the per-file inspection found inline clean-room pseudocode rather than vendored third-party code. External paper, repository, and documentation URLs are citations only; their targets were not downloaded or copied.
+- **Scope:** only the included technique Markdown files in the categories below were mirrored. Filenames and category paths are unchanged; excluded entries are listed below.
+- **Local review:** source inventory, Markdown/local-link checks, YAML frontmatter, fenced-Python syntax, and artifact scans were performed. No external paper, figure, dataset, weight, checkpoint, or external repository artifact was vendored.
+- **Rights basis:** this mirror relies on the pinned source repository's CC0 declaration for original content and code and its clean-room/independent-pseudocode methodology. Inline Python blocks are part of the CC0 Markdown entries and are illustrative pseudocode; they were syntax-checked, not executed. This is not independent certification of code referenced by external citations or of third-party licenses.
+- **Exclusions:** 3 assigned files were excluded for the confirmed reasons listed below; the remaining 14 files were included.
 
-**Exclusions: none (0 of 17).** No file contained an embedded external paper, figure, dataset, binary weight/checkpoint, copied paper passage, or unclear non-permissive code artifact requiring exclusion. Descriptive references to weights, checkpoints, or datasets in the prose were not treated as artifacts and no such artifacts were included.
+## Category accounting
 
-## Mirrored file list (17)
+| Category | Assigned | Mirrored | Excluded |
+|---|---:|---:|---:|
+| `low-precision-training` | 17 | 14 | 3 |
+| **Total** | **17** | **14** | **3** |
 
-Each link below is the preserved-filename copy under `pretrain-index/precision/low-precision-training/`; the corresponding source is `techniques/low-precision-training/` at the exact commit above.
+## Mirrored files
 
-| Mirrored file | Source file |
-|---|---|
-| [bf16-cross-entropy-training-cast.md](low-precision-training/bf16-cross-entropy-training-cast.md) | `techniques/low-precision-training/bf16-cross-entropy-training-cast.md` |
-| [bf16-master-weights-stochastic-rounding.md](low-precision-training/bf16-master-weights-stochastic-rounding.md) | `techniques/low-precision-training/bf16-master-weights-stochastic-rounding.md` |
-| [bitnet-158-qat-from-scratch.md](low-precision-training/bitnet-158-qat-from-scratch.md) | `techniques/low-precision-training/bitnet-158-qat-from-scratch.md` |
-| [coat-fp8-optimizer-activation-compression.md](low-precision-training/coat-fp8-optimizer-activation-compression.md) | `techniques/low-precision-training/coat-fp8-optimizer-activation-compression.md` |
-| [format-aware-fusion-fp4.md](low-precision-training/format-aware-fusion-fp4.md) | `techniques/low-precision-training/format-aware-fusion-fp4.md` |
-| [fp8-blockwise-training.md](low-precision-training/fp8-blockwise-training.md) | `techniques/low-precision-training/fp8-blockwise-training.md` |
-| [fp8-delayed-vs-current-scaling-recipes.md](low-precision-training/fp8-delayed-vs-current-scaling-recipes.md) | `techniques/low-precision-training/fp8-delayed-vs-current-scaling-recipes.md` |
-| [full-stack-fp4-lora-svd.md](low-precision-training/full-stack-fp4-lora-svd.md) | `techniques/low-precision-training/full-stack-fp4-lora-svd.md` |
-| [int8-switchback-jetfire-training.md](low-precision-training/int8-switchback-jetfire-training.md) | `techniques/low-precision-training/int8-switchback-jetfire-training.md` |
-| [kahan-summation-bf16-training.md](low-precision-training/kahan-summation-bf16-training.md) | `techniques/low-precision-training/kahan-summation-bf16-training.md` |
-| [late-stage-qat-paretoq-cooldown.md](low-precision-training/late-stage-qat-paretoq-cooldown.md) | `techniques/low-precision-training/late-stage-qat-paretoq-cooldown.md` |
-| [mxfp8-microscaling-pretraining.md](low-precision-training/mxfp8-microscaling-pretraining.md) | `techniques/low-precision-training/mxfp8-microscaling-pretraining.md` |
-| [nvfp4-fp4-pretraining.md](low-precision-training/nvfp4-fp4-pretraining.md) | `techniques/low-precision-training/nvfp4-fp4-pretraining.md` |
-| [quest-and-quartet-unbiased-low-bit-training.md](low-precision-training/quest-and-quartet-unbiased-low-bit-training.md) | `techniques/low-precision-training/quest-and-quartet-unbiased-low-bit-training.md` |
-| [smooth-swiglu-fp8-outlier-mitigation.md](low-precision-training/smooth-swiglu-fp8-outlier-mitigation.md) | `techniques/low-precision-training/smooth-swiglu-fp8-outlier-mitigation.md` |
-| [ufp4-uniform-fp4-shrinkage-bias.md](low-precision-training/ufp4-uniform-fp4-shrinkage-bias.md) | `techniques/low-precision-training/ufp4-uniform-fp4-shrinkage-bias.md` |
-| [unit-scaling-low-precision.md](low-precision-training/unit-scaling-low-precision.md) | `techniques/low-precision-training/unit-scaling-low-precision.md` |
+Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
+
+- `pretrain-index/precision/low-precision-training/bf16-cross-entropy-training-cast.md` — source `techniques/low-precision-training/bf16-cross-entropy-training-cast.md`
+- `pretrain-index/precision/low-precision-training/bf16-master-weights-stochastic-rounding.md` — source `techniques/low-precision-training/bf16-master-weights-stochastic-rounding.md`
+- `pretrain-index/precision/low-precision-training/bitnet-158-qat-from-scratch.md` — source `techniques/low-precision-training/bitnet-158-qat-from-scratch.md`
+- `pretrain-index/precision/low-precision-training/coat-fp8-optimizer-activation-compression.md` — source `techniques/low-precision-training/coat-fp8-optimizer-activation-compression.md`
+- `pretrain-index/precision/low-precision-training/format-aware-fusion-fp4.md` — source `techniques/low-precision-training/format-aware-fusion-fp4.md`
+- `pretrain-index/precision/low-precision-training/fp8-blockwise-training.md` — source `techniques/low-precision-training/fp8-blockwise-training.md`
+- `pretrain-index/precision/low-precision-training/fp8-delayed-vs-current-scaling-recipes.md` — source `techniques/low-precision-training/fp8-delayed-vs-current-scaling-recipes.md`
+- `pretrain-index/precision/low-precision-training/int8-switchback-jetfire-training.md` — source `techniques/low-precision-training/int8-switchback-jetfire-training.md`
+- `pretrain-index/precision/low-precision-training/mxfp8-microscaling-pretraining.md` — source `techniques/low-precision-training/mxfp8-microscaling-pretraining.md`
+- `pretrain-index/precision/low-precision-training/nvfp4-fp4-pretraining.md` — source `techniques/low-precision-training/nvfp4-fp4-pretraining.md`
+- `pretrain-index/precision/low-precision-training/quest-and-quartet-unbiased-low-bit-training.md` — source `techniques/low-precision-training/quest-and-quartet-unbiased-low-bit-training.md`
+- `pretrain-index/precision/low-precision-training/smooth-swiglu-fp8-outlier-mitigation.md` — source `techniques/low-precision-training/smooth-swiglu-fp8-outlier-mitigation.md`
+- `pretrain-index/precision/low-precision-training/ufp4-uniform-fp4-shrinkage-bias.md` — source `techniques/low-precision-training/ufp4-uniform-fp4-shrinkage-bias.md`
+- `pretrain-index/precision/low-precision-training/unit-scaling-low-precision.md` — source `techniques/low-precision-training/unit-scaling-low-precision.md`
+
+## Exclusions
+
+**3 of 17 assigned files were excluded.**
+
+- `low-precision-training/full-stack-fp4-lora-svd.md` — Full-shape weight documentation and low-rank correction can double-count the weight.
+- `low-precision-training/kahan-summation-bf16-training.md` — BF16 cast invalidates the exact-residual and mandatory accuracy claims.
+- `low-precision-training/late-stage-qat-paretoq-cooldown.md` — bits=1 produces qmax=0 and division by zero despite the stated scope.
+
+Excluded files were removed from the destination; the pinned source files were not modified.
 
 ## Validation results
 
-- **File-for-file mirror validation:** 17 mirrored technique files; raw-identical copies of checked-out files, with commit identity after CRLF/LF normalization, of the clean source working-tree files. After normalizing the source clone's CRLF working-tree line endings to LF, all 17 also match the blobs at the exact source commit.
-- **YAML/frontmatter:** PyYAML parsed all 17 frontmatter blocks successfully. Required fields, filename/ID agreement, category, taxonomy enums, observation source URL/locator fields, source URLs, and balanced code fences were checked: **17/17 passed**.
-- **Local links:** 20 local Markdown links checked; all resolved and **0 broken local links**. External URLs were not fetched, as required.
-- **Artifact scan:** **0** prohibited artifact files found in the draft. A supplemental scan of all 17 source files found **0 embedded-asset markers**, **0 external artifact URLs**, and **0 copy/adaptation markers**; descriptive weight/checkpoint prose was reviewed manually.
-- **NOTICE check:** the MITNC-1.0 text in `NOTICE.md` matches empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108) after newline/trailing-whitespace normalization, and the CC0 notice/link are present.
-- **Combined local validation:** **0 errors** from the mirror/file, frontmatter, link, and artifact checks.
-- **Source cleanliness:** the source clone remained at the requested commit with no changes in the assigned category; no source, archive, git-state, or PR modifications were made.
+- Mirror integrity: **14/14** files match after CRLF/LF normalization; **0 content discrepancies**.
+- YAML frontmatter: **14/14** entries parsed with required fields and matching IDs; **0 errors**.
+- Fenced Python: **14** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
+- External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 
-## Unresolved validation limits
+## Unresolved issues and limits
 
-The upstream npm test suite and live external citation/source verification were not run: the task prohibited dependency installation, artifact downloads, and writes outside this contribution. Technical correctness of the cited experiments and the content at external URLs was therefore not independently revalidated; this contribution validates local copies, frontmatter, links, licenses, and artifact scope only.
+The source's CC0/clean-room declaration is the rights basis for this mirror, not an independent legal certification. External papers, repositories, datasets, and other cited materials remain under their own terms. No external artifact was downloaded or vendored as part of this mirror. Source-global frontmatter references may point to techniques outside this pillar or to excluded entries; they are not standalone-resolvable links within this contribution.
+
+## Citation version limits
+
+- Citation URLs are preserved as written. This mirror does not independently verify external paper versions, repository commits, or third-party licenses.
 
 ## Contribution rights and reuse
 
-- **Maintainer authorization (2026-12-21):** this new original research contribution is authorized by the maintainer for contribution under the archive's MITNC-1.0 license.
-- **Scope:** this archive contributes newly written explanatory prose and mirrored CC0 technique entries with attribution. No standalone upstream source files, datasets, weights, checkpoints, figures, or model artifacts are vendored. CC0 Markdown may contain code/pseudocode snippets; external code originality and license review remains outside this contribution's scope.
-- **Upstream rights:** linked papers, repositories, datasets, and other third-party materials remain under their original licenses and are not relicensed by MITNC-1.0. ArXiv open access is not treated as a reuse license.
-- **Attribution:** preserve the source links, version/commit pins, and license notices in this file and in the linked upstream materials.
-
-## Mirror scope notes
-
-- **Line-ending note:** mirrored files are raw-identical to checked-out files and commit-identical after CRLF/LF normalization.
-- **Graph reference scope:** technique frontmatter may reference techniques outside the mirrored pillar. Those targets are source-global references to the full pretrain-index corpus at the pinned commit, not standalone-resolvable mirrors within this pillar.
+- **Maintainer authorization (2026-12-21):** the maintainer explicitly instructed “Mirror into our archive” in the current review session for the selected pretrain-index technique content.
+- **Scope:** newly written archive metadata is provided under **MIT + NO CLAUDE License (MITNC-1.0)**. The source declaration covers its original content and code under CC0; this mirror does not independently certify every embedded snippet. MITNC-1.0 does not relicense third-party material.
+- **Third-party materials:** cited papers, repositories, datasets, and other external works retain their original licenses. No external papers, figures, datasets, weights, checkpoints, or standalone third-party code artifacts are vendored by this contribution. Inline pseudocode is covered only by the source declaration described above and is not independently certified.
+- **Attribution:** preserve the source commit, source links, file inventory, and license notices.
 
 ## Archive license source and scope
 
-- **Archive repository:** empero-org/intelligence-archive
+- **Archive repository:** `empero-org/intelligence-archive`
 - **Archive baseline commit:** `8b3d4507b0152fabd880959b07f83f6ce4adb99f`
 - **License path:** `LICENSE`
-- **License SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
-- **Scope:** upstream mirrored technique entries remain CC0. Only newly written archive metadata is provided under MITNC-1.0; empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108) does not relicense the CC0 payload or third-party materials.
-- **Authorization reference:** maintainer instruction to mirror selected pretrain-index content into empero-org/intelligence-archive, 2026-12-21.
-
-## Final mirror validation
-
-- `python validate_mirror.py .`: `MIRRORED_TECHNIQUE_FILES 17; ERRORS 0`.
-- `python validate_deep_research.py .`: `BROKEN_LOCAL_LINKS 0`, `LOCAL_OR_DRAFT_HYGIENE 0`, `MISSING_RIGHTS 0`, `MODEL_OR_BINARY_ARTIFACTS 0`.
-- `CSV_MISSING` is an archive-wide finding and is separate from mirror validation.
-
-## External verification limits
-
-- External papers, repositories, datasets, and source bodies were not downloaded. Copied-paper-text absence, third-party code originality, external licenses, technical claims, and source locators cannot be independently certified. Local scans found no obvious copied-from markers, abstract headings, blockquotes, license headers, or artifact loaders, but this is not plagiarism verification. Maintainer authorization and historical clean-state claims remain externally unverified; current source HEAD and cleanliness were verified.
+- **Commit-blob SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
+- **Checked-out CRLF file SHA-256:** `695d0b6adac688d3474c6cdc69afed3bb32561dbcef7294e2788256578be7927`
+- **Scope:** the source CC0 declaration is retained for upstream original content and code; no third-party material is relicensed. Only newly written archive metadata is provided under MITNC-1.0.
+- **Authorization reference:** maintainer instruction “Mirror into our archive” in the current review session, 2026-12-21.
