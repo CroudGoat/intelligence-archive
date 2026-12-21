@@ -1,16 +1,23 @@
-# NOTICE - pretrain-index data pillar
+# Notices — data mirror
 
-## CC0 1.0 Universal notice
+## CC0 notice for mirrored pretrain-index files
 
-The mirrored `pretrain-index` technique Markdown files are original repository content and code dedicated to the public domain under **CC0 1.0 Universal**. CC0 legal text: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>.
+The 29 Markdown files listed in [PROVENANCE.md](PROVENANCE.md) are mirrored from **Sudhendra/pretrain-index** at commit `43d662b513b47cb68180d7b075171f3bba807f06`. The source repository's `LICENSE` states:
 
-Citations and links to third-party papers, repositories, datasets, and other material are provenance references only. Those materials remain under their respective licenses and are not vendored or relicensed by this contribution.
+> To the extent possible under law, the authors of pretrain-index have waived
+> all copyright and related or neighboring rights to original content and code
+> in this repository under the CC0 1.0 Universal Public Domain Dedication.
 
-## Archive MITNC-1.0 license and flow-down
+**CC0 1.0 Universal Public Domain Dedication:** <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
-The archive MITNC-1.0 copyright notice, permission notice, NO CLAUDE EXCLUSION, and flow-down requirements are reproduced verbatim below from `empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108)`. This notice is included with the archive contribution and must travel with copies and substantial portions of the archive work.
+The pinned source `README.md` describes clean-room original synthesis with independent minimal pseudocode. Inline code fences are part of the mirrored Markdown entries; the source declaration is not independent certification of external code originality. Cited papers, repositories, figures, datasets, weights, checkpoints, and other external materials remain under their respective licenses and are not relicensed by this contribution.
 
------
+## Archive MITNC-1.0 license notice and flow-down
+
+The newly written archive-specific contribution material is provided under **MIT + NO CLAUDE License (MITNC-1.0)**, SPDX identifier `LicenseRef-MITNC-1.0`. The complete archive license notice is reproduced below. MITNC-1.0 does not relicense the CC0 payload or third-party materials.
+
+---
+
 MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
@@ -100,22 +107,13 @@ is furnished to do so, subject to the following conditions:
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE WORK.
 
-## Archive license source and scope
-
-- **Archive repository:** empero-org/intelligence-archive
-- **Archive baseline commit:** `8b3d4507b0152fabd880959b07f83f6ce4adb99f`
-- **License path:** `LICENSE`
-- **License SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
-- **Scope:** upstream mirrored technique entries remain CC0. Only newly written archive metadata is provided under MITNC-1.0; empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108) does not relicense the CC0 payload or third-party materials.
-- **Authorization reference:** maintainer instruction to mirror selected pretrain-index content into empero-org/intelligence-archive, 2026-12-21.
-
 
 ## Archive license source and scope
 
-- **Archive repository:** empero-org/intelligence-archive
+- **Archive repository:** `empero-org/intelligence-archive`
 - **Archive baseline commit:** `8b3d4507b0152fabd880959b07f83f6ce4adb99f`
 - **License path:** `LICENSE`
-- **License blob SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
+- **Commit-blob SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
 - **Checked-out CRLF file SHA-256:** `695d0b6adac688d3474c6cdc69afed3bb32561dbcef7294e2788256578be7927`
-- **Scope:** upstream mirrored technique entries remain CC0. Only newly written archive metadata is provided under MITNC-1.0; the archive license does not relicense the CC0 payload or third-party materials.
-- **Authorization reference:** maintainer instruction to mirror selected pretrain-index content into empero-org/intelligence-archive, 2026-12-21.
+- **Scope:** the source CC0 declaration is retained for upstream original content and code; no third-party material is relicensed. Only newly written archive metadata is provided under MITNC-1.0.
+- **Authorization reference:** maintainer instruction “Mirror into our archive” in the current review session, 2026-12-21.
