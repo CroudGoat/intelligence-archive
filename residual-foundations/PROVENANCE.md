@@ -14,7 +14,7 @@ The baseline license identifies **MIT + NO CLAUDE License (MITNC-1.0)**, SPDX
 reused. This new original contribution has the separate maintainer authorization
 recorded at the end of this file.
 
-The contribution contains original prose, short attributed mathematical
+The contribution contains newly written explanatory prose, short attributed mathematical
 expressions, and an original standard-library example with tests. It does not
 vendor upstream source code, datasets, weights, checkpoints, figures, result
 files, or model artifacts. Temporary research helpers were removed; the final
