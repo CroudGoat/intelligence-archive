@@ -66,6 +66,11 @@ Content is added incrementally. Current topic folders include:
 - [Sparks of Weight-Space Programming](sparks-weight-space-programming/) — foundational weight-reading and weight-writing experiments with logs, license breakdown, and reproduction limits.
 - [Weight-Space Linear Programming](weight-space-linear-programming/) — rank-one edits formulated as linear programs, with reproduction evidence and scope caveats.
 - [WeightSpaceBench](weightspacebench/) — benchmark design and validation gaps, including self-consistency, mutable assets, and data-rights warnings.
+- [NanoGPT n-gram precompute](nanogpt-ngram-precompute/) — corrective analysis of on-clock hashed n-gram learning versus runtime row caching.
+- [Chorus-PLE n-gram memory](chorus-ple-ngram-memory/) — critical comparison of simplified n-gram memory implementations and their license and reproducibility limits.
+- [FactorEngram](factor-engram/) — factorized n-gram memory with basis-level gating, reported results, and consistency caveats.
+- [COUNT offline n-gram precompute](count-ngram-precompute/) — offline corpus counting, packed host tables, and inference-time table swapping.
+- [Titans and MIRAS neural memory](titans-miras-memory/) — test-time memorization, attentional bias, retention, and online optimization.
 - [Local inference measurements](local-inference-measurements/) — firsthand Qwen3.5-9B Q4_K_M Colab T4 measurements with transcribed evidence and provenance.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
