@@ -4,7 +4,7 @@ This is an original corrective research note about n-gram precomputation in the 
 
 ## Direct evidence
 
-The author’s comment on PR #360 states **“Nothing is precomputed”** and explains that the table is initialized to zero and learned entirely inside the timed run: <https://github.com/KellerJordan/modded-nanogpt/pull/360#issuecomment-5490848031>.
+A direct comment by **devenpzak** (contributor) on PR #360 states **“Nothing is precomputed”** and explains that the table is initialized to zero and learned entirely inside the timed run: <https://github.com/KellerJordan/modded-nanogpt/pull/360#issuecomment-5490848031>.
 
 Exact source pins inspected:
 
