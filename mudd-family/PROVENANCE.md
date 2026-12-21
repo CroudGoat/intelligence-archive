@@ -11,11 +11,11 @@
   original standard-library files under `examples/`, and `NOTICE.md`, a verbatim
   copy of the archive license at baseline commit `1a4bad084ef81408efe9285ea57f7fa086e55203`
   (SHA-256 `695d0b6adac688d3474c6cdc69afed3bb32561dbcef7294e2788256578be7927`).
-- **Original material:** the prose, equations, toy implementation, and tests
-  were written for this contribution. No upstream source code, substantial
-  text, figures, datasets, weights, checkpoints, or model artifacts are
-  vendored. Remote source and configuration text was inspected only to verify
-  claims; it was not copied into this topic.
+- **Original material:** newly written explanatory prose, equations, toy
+  implementation, and tests were prepared for this contribution. No upstream
+  artifacts are vendored. This is not a legal determination of non-derivation
+  or adaptation clearance. Remote source and configuration text was inspected
+  only to verify claims; it was not copied into this topic.
 - **Maintainer authorization (2026-12-21):** this new original research
   contribution is authorized for contribution under the archive's MITNC-1.0
   license. The authorization covers the original contribution, not a
@@ -210,7 +210,7 @@ A read-only archive validation also reported three Markdown files (`README.md`, 
 
 ## Rights review flags for the maintainer
 
-1. **NC/ND — Attention Residuals:** the pinned paper is **CC BY-NC-ND 4.0**. The maintainer elected on 2026-12-21 to retain the original paraphrased AttnRes comparison with an explicit caveat. This is not legal clearance; downstream noncommercial, no-derivatives, and adaptation rights require separate review. This note uses original prose and links and does not copy its text or figures.
+1. **NC/ND — Attention Residuals:** the pinned paper is **CC BY-NC-ND 4.0**. The maintainer elected on 2026-12-21 to retain the original paraphrased AttnRes comparison with an explicit caveat. This is not legal clearance; downstream noncommercial, no-derivatives, and adaptation rights require separate review. This note uses newly written explanatory prose and links and does not copy its text or figures.
 2. **ArXiv non-exclusive sources:** DenseFormer, Hyper-Connections, mHC,
    Residual Stream Duality, and the communications MUDD paper display arXiv's
    non-exclusive distribution license rather than CC BY. They are linked for

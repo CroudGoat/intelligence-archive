@@ -513,7 +513,7 @@ search, and verification details are in [`PROVENANCE.md`](PROVENANCE.md).
 
 ## 11. Rights and reuse boundary
 
-The contribution consists of original prose, original equations, and original
+The contribution uses newly written explanatory prose, equations, and original
 standard-library code/tests. No upstream source code, substantial text,
 figures, datasets, weights, checkpoints, or model artifacts are vendored.
 Third-party papers, repositories, models, and datasets remain under their own
