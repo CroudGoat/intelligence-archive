@@ -63,6 +63,9 @@ Content is added incrementally. Current topic folders include:
 - [Galaxy-LM](galaxy-lm/) — original C/C++ + CUDA 12.6 architecture combining Local+Global `M=256` `ReLU(s)²` attention, `K=3` all-layer looping, every-layer symmetric `INT8` `8×8` sparse grids, and `G-Opt v1` (`841.23M` unique / `2.52B` eff. inside `5.92 GiB` VRAM on RTX 4060 Ti).
 - [Test-time self-distillation](test-time-self-distillation/) — counterfactual-context beam search for training-free reasoning at inference, with arXiv provenance and verification limits.
 - [Looped weight-space programming](looped-weight-space-programming/) — hand-written looped transformers and runnable weight artifacts, with smoke-test provenance.
+- [Sparks of Weight-Space Programming](sparks-weight-space-programming/) — foundational weight-reading and weight-writing experiments with logs, license breakdown, and reproduction limits.
+- [Weight-Space Linear Programming](weight-space-linear-programming/) — rank-one edits formulated as linear programs, with reproduction evidence and scope caveats.
+- [WeightSpaceBench](weightspacebench/) — benchmark design and validation gaps, including self-consistency, mutable assets, and data-rights warnings.
 - [Local inference measurements](local-inference-measurements/) — firsthand Qwen3.5-9B Q4_K_M Colab T4 measurements with transcribed evidence and provenance.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
