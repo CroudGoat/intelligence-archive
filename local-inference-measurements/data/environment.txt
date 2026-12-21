@@ -1,0 +1,21 @@
+Date (UTC): 2026-12-21. Run end times (created_at in raw responses): cold 08:54:53, warm 08:55:01 and 08:55:09; the cold run started about 197 s before its end time.
+Runtime: Google Colab free tier, Python 3, GPU T4, host RAM 12.67 GB and disk 235.68 GB as displayed by Colab (units as shown by the UI)
+
+nvidia-smi (before benchmark):
+Mon Dec 21 08:48:54 2026
+NVIDIA-SMI 580.82.07  Driver Version: 580.82.07  CUDA Version: 13.0
+0  Tesla T4  37C  P8  9W / 70W  0MiB / 15360MiB  0%
+(CUDA 13.0 here is the maximum CUDA version supported by the driver, as reported by nvidia-smi, not a toolkit version.)
+
+Ollama: version 0.40.25 (ollama --version; /api/version agrees)
+Install: apt-get install -y zstd (1.5.5+dfsg2-2ubuntu0.1), then official install script. In this session the install script failed without zstd present.
+serve log: Listening on 127.0.0.1:11434 (version 0.40.25); inference compute library=CUDA compute=7.5 description="Tesla T4" total="14.6 GiB" available="14.3 GiB"; default_num_ctx=4096 (read from ollama serve log).
+
+ollama list: qwen3.5:9b  56671c2ab938  6.6 GB
+Model manifest digest (ollama-content-digest): 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90
+ollama show qwen3.5:9b: architecture qwen35; parameters 9.0B; context length 262144; embedding length 4096; quantization Q4_K_M; requires 0.30.0; capabilities completion/vision/tools; projector clip 456.01M. Model default params top_k 20, top_p 0.95, presence_penalty 1.5, temperature 1 (temperature overridden to 0 in this benchmark; other defaults unchanged).
+
+After benchmark:
+ollama ps: qwen3.5:9b  56671c2ab938  5.6 GB  100% GPU  CONTEXT 4096  llamacpp
+nvidia-smi: Tesla T4, 59C, P0, 27W/70W, 6349MiB / 15360MiB, GPU-Util 0%; llama-server process 6346MiB.
+(The ~1 GB gap between nvidia-smi 6,349 MiB and ollama ps 5.6 GB is consistent with CUDA context and runtime overhead counted by nvidia-smi but not in the model size reported by ollama ps.)
