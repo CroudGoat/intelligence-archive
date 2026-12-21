@@ -53,6 +53,10 @@ Content is added incrementally. Current topic folders include:
 - [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
 - [Latent feedback](latent-feedback/), [looped and recurrent transformers](looped-transformers/), and [YOCO and cross-layer KV-cache sharing](yoco/) — consolidated research notes, implementation provenance, and original examples.
+- [Kernel optimization](kernel-optimization/), [profiling and debugging](kernel-profiling-debugging/), and [rigorous benchmarking](kernel-benchmarking/) — compilation, memory-hierarchy, profiling, correctness, and reproducibility research.
+- [Linear attention foundations](linear-attention-foundations/), [FLA, DeltaNet, and GDN](linear-attention-fla-gdn/), and [evaluation and serving](linear-attention-evaluation/) — recurrence theory, implementations, scaling, and counterevidence.
+- [Mechanistic interpretability foundations](mech-interp-foundations/), [causal interventions](mech-interp-causal/), and [SAEs and automation](mech-interp-sae/) — representation methods, causal evaluation, and scalable feature extraction.
+- [RWKV](rwkv/), [sliding window attention foundations](swa-foundations/) and [systems/evaluation](swa-systems/), and [sparse attention families](sparse-attention/) — recurrent inference, local attention, and verified sparse-attention mechanisms.
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
