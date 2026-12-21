@@ -1,0 +1,75 @@
+{
+  "prompt": "Explain in about 200 words how a transformer language model generates text token by token.",
+  "request": {
+    "model": "qwen3.5:9b",
+    "think": false,
+    "stream": true,
+    "options": {
+      "temperature": 0,
+      "num_predict": 256
+    }
+  },
+  "method_note": "Transcribed excerpts, not raw logs: final chunk of each streamed API response transcribed from the notebook printout; streamed chunks and the context array were not preserved (context_len=288 each run per printout). TTFT and wall time measured client-side with time.perf_counter; TTFT = time from request start to first non-empty streamed response chunk. Durations are server-reported nanoseconds as transcribed. In runs 1 and 3, load+prompt-eval+eval exceeds total_duration by ~7.5 ms and ~43.5 ms; component durations are not an exact partition of total_duration.",
+  "runs": [
+    {
+      "run": 1,
+      "kind": "cold",
+      "wall_s": 196.77367799699994,
+      "ttft_s": 189.08312486499997,
+      "output_chars": 1426,
+      "final_chunk": {
+        "model": "qwen3.5:9b",
+        "created_at": "2026-12-21T08:54:53.176810081Z",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 196726891000,
+        "load_duration": 106436056000,
+        "prompt_eval_count": 32,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 82607782000,
+        "eval_count": 256,
+        "eval_duration": 7690578000
+      }
+    },
+    {
+      "run": 2,
+      "kind": "warm",
+      "wall_s": 7.993041586000011,
+      "ttft_s": 0.11897558599997064,
+      "output_chars": 1426,
+      "final_chunk": {
+        "model": "qwen3.5:9b",
+        "created_at": "2026-12-21T08:55:01.125805853Z",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 7943662013,
+        "load_duration": 948149,
+        "prompt_eval_count": 32,
+        "prompt_eval_cached_count": 28,
+        "prompt_eval_duration": 117560000,
+        "eval_count": 256,
+        "eval_duration": 7808577000
+      }
+    },
+    {
+      "run": 3,
+      "kind": "warm",
+      "wall_s": 7.924701586999991,
+      "ttft_s": 0.07583786299999395,
+      "output_chars": 1426,
+      "final_chunk": {
+        "model": "qwen3.5:9b",
+        "created_at": "2026-12-21T08:55:09.050398296Z",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 7874833010,
+        "load_duration": 719891,
+        "prompt_eval_count": 32,
+        "prompt_eval_cached_count": 28,
+        "prompt_eval_duration": 71577000,
+        "eval_count": 256,
+        "eval_duration": 7846025000
+      }
+    }
+  ]
+}
