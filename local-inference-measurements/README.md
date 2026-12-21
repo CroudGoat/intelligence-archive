@@ -1,8 +1,9 @@
 # Qwen3.5-9B (Q4_K_M) inference on a free Colab Tesla T4 — firsthand measurements
 
-Single-session measurements by the contributor, 2026-12-21. Raw data:
-[`data/raw-responses.json`](data/raw-responses.json) and
-[`data/environment.txt`](data/environment.txt).
+Single-session measurements by the contributor, 2026-12-21. Evidence
+files (transcribed excerpts/summaries, not raw logs — see Method):
+[`data/transcribed-final-chunks.json`](data/transcribed-final-chunks.json)
+and [`data/environment-summary.txt`](data/environment-summary.txt).
 
 ## Setup
 
@@ -32,14 +33,29 @@ Single-session measurements by the contributor, 2026-12-21. Raw data:
 ## Method
 
 Same prompt, same parameters, three consecutive streamed requests
-(`stream=true`): run 1 cold (model not yet loaded, `ollama ps` empty
-beforehand), runs 2–3 warm. TTFT and wall time were measured
+(`stream=true`): run 1 cold (model not yet loaded; the contributor observed
+`ollama ps` empty beforehand, but that pre-run check was not logged —
+only the after-benchmark `ollama ps` is in the environment summary),
+runs 2–3 warm. TTFT and wall time were measured
 client-side with `time.perf_counter`; TTFT is the time from request
 start to the first non-empty streamed response chunk. Load / prompt
 eval / decode durations are server-reported nanoseconds from the same
 streamed requests. Decode speed = eval_count / eval_duration.
 Client TTFT for the cold run was 189.08 s; server-reported load +
-prompt eval was 189.05 s; the two measurements corroborate each other.
+prompt eval was 189.04 s (106.436056 + 82.607782 = 189.043838 s);
+the two measurements corroborate each other.
+
+Evidence note: the original streamed NDJSON was not preserved. The
+JSON under `data/` is a transcription of the final chunk of each
+streamed response from the notebook printout (streamed chunks and
+the context array are absent), and the environment file is an
+editorial summary of command output, not a raw log. Timing fields
+below are as transcribed; in runs 1 and 3, load + prompt-eval + eval
+exceeds the server-reported `total_duration` by about 7.5 ms and
+43.5 ms respectively, so the component durations should not be
+treated as an exact partition of `total_duration` (server timing
+semantics; transcription of the nanosecond values was re-checked
+against the printout).
 
 Request code (essentials):
 
@@ -79,10 +95,11 @@ wall = time.perf_counter() - start
 | 2 warm | 0.00095 | 0.118 | 0.119 | 256 | 32.78 | 7.99 |
 | 3 warm | 0.00072 | 0.072 | 0.076 | 256 | 32.63 | 7.92 |
 
-All three runs hit the 256-token cap (`done_reason=length`); all
-three outputs were 1,426 characters with identical first 200
-characters. Full output text was not preserved, so byte-identity of
-the complete outputs is not claimed. The prompt
+All three runs hit the 256-token cap (`done_reason=length`). Output
+text was not preserved (neither full text, prefix, nor hash is in the
+evidence files), so no claim about output identity is made; the
+`output_chars` values in the JSON are transcribed client-side counts
+without retained text to verify them against. The prompt
 was 32 tokens. Warm runs report `prompt_eval_cached_count=28`, i.e. 28
 of 32 prompt tokens were served from cache; warm TTFT is therefore a
 cache-hit result and does not represent 32-token prefill speed.
