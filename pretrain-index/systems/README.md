@@ -1,43 +1,27 @@
-# pretrain-index `systems` mirror
+# pretrain-index systems pillar mirror
 
-This archive contribution mirrors the assigned **systems** technique categories from
-[Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index).
+This directory mirrors a curated subset of technique Markdown entries from [Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index) at commit `43d662b513b47cb68180d7b075171f3bba807f06`.
 
-## Scope and source
+## Scope
 
-- **Exact source commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
-- **Source clone:** `https://github.com/Sudhendra/pretrain-index/tree/43d662b513b47cb68180d7b075171f3bba807f06` (read-only)
-- **Source categories:** `techniques/parallelism-communication`,
-  `techniques/memory-activation-kernels`, and
-  `techniques/fault-tolerance-ops`
-- **Mirror layout:** `pretrain-index/systems/<category>/<filename>.md`
-- **Candidates inspected:** 40 Markdown files
-- **Mirrored / excluded:** 40 / 0
+| Category | Assigned | Mirrored | Excluded |
+|---|---:|---:|---:|
+| `parallelism-communication` | 20 | 18 | 2 |
+| `memory-activation-kernels` | 11 | 7 | 4 |
+| `fault-tolerance-ops` | 9 | 6 | 3 |
+| **Total** | **40** | **31** | **9** |
 
-| Category | Mirrored files |
-|---|---:|
-| `parallelism-communication` | 20 |
-| `memory-activation-kernels` | 11 |
-| `fault-tolerance-ops` | 9 |
+**9 confirmed defective or rights-review entries are excluded.** See [PROVENANCE.md](PROVENANCE.md) for the reasons and complete inventory.
 
-Only the safe, original Markdown technique entries were copied, with filenames
-and contents preserved. External papers, figures, datasets, weights,
-checkpoints, and non-permissive code were not included.
+Filenames and category paths are preserved for included entries under `pretrain-index/systems/<category>/<filename>`. Frontmatter edges are preserved as source metadata and may reference excluded or unmirrored techniques. Only the remaining technique Markdown and its inline/code-fence pseudocode are included. External papers, figures, datasets, weights, checkpoints, and external repository artifacts are not vendored.
 
-## Licensing
+## Licensing and provenance
 
-The mirrored `pretrain-index` content is original repository content dedicated
-to the public domain under **CC0 1.0 Universal**. The source repository's
-[CC0 notice](https://creativecommons.org/publicdomain/zero/1.0/) and legal code
-are identified in [PROVENANCE.md](PROVENANCE.md) and [NOTICE.md](NOTICE.md).
+The source repository dedicates its original content and code to **CC0 1.0 Universal** and describes clean-room original synthesis with independent minimal pseudocode. This is a rights basis, not an independent technical or license certification. See [PROVENANCE.md](PROVENANCE.md) for the file inventory, exclusions, and review limits, and [NOTICE.md](NOTICE.md) for the CC0 notice and archive MITNC-1.0 notice/flow-down. Cited external works retain their own licenses.
 
-This archive contribution carries the **MITNC-1.0** archive license
-notice and flow-down reproduced in [NOTICE.md](NOTICE.md). The CC0 source
-notices and empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108) terms are both preserved there.
+## Validation
 
-## Archive documentation
-
-- [PROVENANCE.md](PROVENANCE.md): exact source identity, complete mirrored-file
-  list, safety review, exclusions, and validation results.
-- [NOTICE.md](NOTICE.md): CC0 notice and complete MITNC-1.0 archive license
-  notice/flow-down.
+- Mirror integrity: **31/31** included files match after CRLF/LF normalization; **0 content discrepancies**.
+- Frontmatter: **31/31** included entries parsed with the required fields and matching IDs.
+- Fenced Python: **31** included blocks passed syntax compilation; the snippets were not executed.
+- The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.

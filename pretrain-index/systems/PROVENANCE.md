@@ -1,167 +1,110 @@
-# PROVENANCE — `systems` mirror
+# Provenance — pretrain-index systems mirror
 
-## Source identity and license
+## Source and license
 
-- **Repository:** Sudhendra/pretrain-index
-- **Source clone:** `https://github.com/Sudhendra/pretrain-index/tree/43d662b513b47cb68180d7b075171f3bba807f06`
-- **Exact commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
-- **Commit verification:** `git rev-parse HEAD` returned the exact commit above;
-  the source worktree was clean before and after the mirror operation.
-- **Source license:** CC0 1.0 Universal, as stated by the source repository's
-  `LICENSE` and `package.json` (`CC0-1.0`).
-- **CC0 deed:** <https://creativecommons.org/publicdomain/zero/1.0/>
-- **CC0 legal code:** <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
-- The source `README.md` describes the initial corpus as clean-room original
-  synthesis with independent minimal pseudocode and no copy-pasted paper text
-  or proprietary code. No per-file license exception was found in the assigned
-  entries.
+- **Repository:** [Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index)
+- **Exact source commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
+- **Source license:** CC0 1.0 Universal. The pinned `LICENSE` states that the authors waived copyright and related rights in original content and code under CC0 1.0.
+- **Source methodology:** the pinned `README.md` describes clean-room original synthesis with independent minimal pseudocode and no copy-pasted paper text.
+- **CC0 legal text:** <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
-The source `LICENSE` notice and the archive `MITNC-1.0` license notice and
-flow-down are reproduced in [NOTICE.md](NOTICE.md). This draft's scope,
-methodology, and validation details are recorded here; see
-[README.md](README.md) for the summary.
+## Review method and rights decision
 
-## Review method
+- **Scope:** only the included technique Markdown files in the categories below were mirrored. Filenames and category paths are unchanged; excluded entries are listed below.
+- **Local review:** source inventory, Markdown/local-link checks, YAML frontmatter, fenced-Python syntax, and artifact scans were performed. No external paper, figure, dataset, weight, checkpoint, or external repository artifact was vendored.
+- **Rights basis:** this mirror relies on the pinned source repository's CC0 declaration for original content and code and its clean-room/independent-pseudocode methodology. Inline Python blocks are part of the CC0 Markdown entries and are illustrative pseudocode; they were syntax-checked, not executed. This is not independent certification of code referenced by external citations or of third-party licenses.
+- **Exclusions:** 9 assigned files were excluded for the confirmed reasons listed below; the remaining 31 files were included.
 
-All 40 candidate `techniques/<category>/*.md` files in the three assigned
-categories were inspected. The review covered the complete Markdown body and
-parsed YAML frontmatter, including prose, code fences, citations, links, and
-license indicators. Checks looked for third-party or non-permissive code,
-embedded figures, datasets, weights, checkpoints, other binary/encoded
-artifacts, copied paper passages, and unclear or per-file licenses.
+## Category accounting
 
-The mirrored entries contain original explanatory prose and minimal conceptual
-or clean-room pseudocode. Third-party projects and APIs are named as technical
-references; external `source_url` and `sources[].url` values remain citations
-only. No external paper, figure, dataset, weight, checkpoint, or other artifact
-was downloaded or copied. Heuristic scans found 12 `Abstract` citation-locator
-strings; manual review confirmed that these are locators in observation metadata,
-not copied abstracts.
+| Category | Assigned | Mirrored | Excluded |
+|---|---:|---:|---:|
+| `parallelism-communication` | 20 | 18 | 2 |
+| `memory-activation-kernels` | 11 | 7 | 4 |
+| `fault-tolerance-ops` | 9 | 6 | 3 |
+| **Total** | **40** | **31** | **9** |
 
 ## Mirrored files
 
-Each row maps the source file raw-identical to checked-out files and commit-identical after CRLF/LF normalization to the listed mirror path. Filenames
-are preserved exactly.
+Each destination matches the checked-out source and the pinned source-commit blob after CRLF/LF normalization. Raw checkout line endings can differ; no content other than line endings was changed. Paths below are repository-relative; source paths are relative to the pinned source repository.
 
-### `parallelism-communication` — 20 files
-
-| Source under `techniques/parallelism-communication/` | Mirror path |
-|---|---|
-| `5d-parallelism-topology-mapping.md` | `pretrain-index/systems/parallelism-communication/5d-parallelism-topology-mapping.md` |
-| `async-tp-gemm-comm-overlap.md` | `pretrain-index/systems/parallelism-communication/async-tp-gemm-comm-overlap.md` |
-| `context-parallelism-ring-ulysses.md` | `pretrain-index/systems/parallelism-communication/context-parallelism-ring-ulysses.md` |
-| `decentralized-elastic-mesh-opendiloco.md` | `pretrain-index/systems/parallelism-communication/decentralized-elastic-mesh-opendiloco.md` |
-| `diloco-and-low-comm-training.md` | `pretrain-index/systems/parallelism-communication/diloco-and-low-comm-training.md` |
-| `expert-coupling-correlated-placement.md` | `pretrain-index/systems/parallelism-communication/expert-coupling-correlated-placement.md` |
-| `expert-parallelism-deepep.md` | `pretrain-index/systems/parallelism-communication/expert-parallelism-deepep.md` |
-| `gradient-compression-powersgd-1bit-adam.md` | `pretrain-index/systems/parallelism-communication/gradient-compression-powersgd-1bit-adam.md` |
-| `lasp-linear-attention-sequence-parallelism.md` | `pretrain-index/systems/parallelism-communication/lasp-linear-attention-sequence-parallelism.md` |
-| `moe-fine-grained-comm-overlap-comet.md` | `pretrain-index/systems/parallelism-communication/moe-fine-grained-comm-overlap-comet.md` |
-| `ncclx-ctran-host-driven-collectives.md` | `pretrain-index/systems/parallelism-communication/ncclx-ctran-host-driven-collectives.md` |
-| `parallel-track-moe-and-pt-transformers.md` | `pretrain-index/systems/parallelism-communication/parallel-track-moe-and-pt-transformers.md` |
-| `pipeline-parallelism-1f1b-interleaved.md` | `pretrain-index/systems/parallelism-communication/pipeline-parallelism-1f1b-interleaved.md` |
-| `pipeline-parallelism-zero-bubble-dualpipe.md` | `pretrain-index/systems/parallelism-communication/pipeline-parallelism-zero-bubble-dualpipe.md` |
-| `ragged-shard-vescale-fsdp.md` | `pretrain-index/systems/parallelism-communication/ragged-shard-vescale-fsdp.md` |
-| `striped-attention-loongtrain-2d-cp.md` | `pretrain-index/systems/parallelism-communication/striped-attention-loongtrain-2d-cp.md` |
-| `synchronous-multicluster-ai-wan-training.md` | `pretrain-index/systems/parallelism-communication/synchronous-multicluster-ai-wan-training.md` |
-| `tensor-sequence-parallelism.md` | `pretrain-index/systems/parallelism-communication/tensor-sequence-parallelism.md` |
-| `zero-fsdp-sharding.md` | `pretrain-index/systems/parallelism-communication/zero-fsdp-sharding.md` |
-| `zero-plusplus-quantized-collectives.md` | `pretrain-index/systems/parallelism-communication/zero-plusplus-quantized-collectives.md` |
-
-### `memory-activation-kernels` — 11 files
-
-| Source under `techniques/memory-activation-kernels/` | Mirror path |
-|---|---|
-| `compressed-activation-checkpointing-actnn.md` | `pretrain-index/systems/memory-activation-kernels/compressed-activation-checkpointing-actnn.md` |
-| `cuda-graphs-and-expandable-segments.md` | `pretrain-index/systems/memory-activation-kernels/cuda-graphs-and-expandable-segments.md` |
-| `flash-attention-4-blackwell.md` | `pretrain-index/systems/memory-activation-kernels/flash-attention-4-blackwell.md` |
-| `flash-attention-training-backward.md` | `pretrain-index/systems/memory-activation-kernels/flash-attention-training-backward.md` |
-| `flex-attention-and-regional-compile.md` | `pretrain-index/systems/memory-activation-kernels/flex-attention-and-regional-compile.md` |
-| `fused-chunked-cross-entropy.md` | `pretrain-index/systems/memory-activation-kernels/fused-chunked-cross-entropy.md` |
-| `fused-transformer-block-kernels-liger.md` | `pretrain-index/systems/memory-activation-kernels/fused-transformer-block-kernels-liger.md` |
-| `quantized-optimizer-states-8bit.md` | `pretrain-index/systems/memory-activation-kernels/quantized-optimizer-states-8bit.md` |
-| `selective-activation-checkpointing.md` | `pretrain-index/systems/memory-activation-kernels/selective-activation-checkpointing.md` |
-| `triton-tile-compiler-kernel-codesign.md` | `pretrain-index/systems/memory-activation-kernels/triton-tile-compiler-kernel-codesign.md` |
-| `zero-offload-infinity-cpu-nvme.md` | `pretrain-index/systems/memory-activation-kernels/zero-offload-infinity-cpu-nvme.md` |
-
-### `fault-tolerance-ops` — 9 files
-
-| Source under `techniques/fault-tolerance-ops/` | Mirror path |
-|---|---|
-| `async-checkpointing-and-elastic-recovery.md` | `pretrain-index/systems/fault-tolerance-ops/async-checkpointing-and-elastic-recovery.md` |
-| `batch-invariant-deterministic-kernels.md` | `pretrain-index/systems/fault-tolerance-ops/batch-invariant-deterministic-kernels.md` |
-| `checkpointless-elastic-fault-tolerance.md` | `pretrain-index/systems/fault-tolerance-ops/checkpointless-elastic-fault-tolerance.md` |
-| `in-memory-p2p-and-unified-checkpointing.md` | `pretrain-index/systems/fault-tolerance-ops/in-memory-p2p-and-unified-checkpointing.md` |
-| `preflight-burn-in-and-automated-remediation.md` | `pretrain-index/systems/fault-tolerance-ops/preflight-burn-in-and-automated-remediation.md` |
-| `rdma-congestion-control-rail-fabrics.md` | `pretrain-index/systems/fault-tolerance-ops/rdma-congestion-control-rail-fabrics.md` |
-| `silent-data-corruption-and-straggler-mitigation.md` | `pretrain-index/systems/fault-tolerance-ops/silent-data-corruption-and-straggler-mitigation.md` |
-| `slice-granularity-elastic-training.md` | `pretrain-index/systems/fault-tolerance-ops/slice-granularity-elastic-training.md` |
-| `stateful-dataloader-resumption-bugs.md` | `pretrain-index/systems/fault-tolerance-ops/stateful-dataloader-resumption-bugs.md` |
+- `pretrain-index/systems/parallelism-communication/5d-parallelism-topology-mapping.md` — source `techniques/parallelism-communication/5d-parallelism-topology-mapping.md`
+- `pretrain-index/systems/parallelism-communication/async-tp-gemm-comm-overlap.md` — source `techniques/parallelism-communication/async-tp-gemm-comm-overlap.md`
+- `pretrain-index/systems/parallelism-communication/context-parallelism-ring-ulysses.md` — source `techniques/parallelism-communication/context-parallelism-ring-ulysses.md`
+- `pretrain-index/systems/parallelism-communication/decentralized-elastic-mesh-opendiloco.md` — source `techniques/parallelism-communication/decentralized-elastic-mesh-opendiloco.md`
+- `pretrain-index/systems/parallelism-communication/diloco-and-low-comm-training.md` — source `techniques/parallelism-communication/diloco-and-low-comm-training.md`
+- `pretrain-index/systems/parallelism-communication/expert-coupling-correlated-placement.md` — source `techniques/parallelism-communication/expert-coupling-correlated-placement.md`
+- `pretrain-index/systems/parallelism-communication/expert-parallelism-deepep.md` — source `techniques/parallelism-communication/expert-parallelism-deepep.md`
+- `pretrain-index/systems/parallelism-communication/gradient-compression-powersgd-1bit-adam.md` — source `techniques/parallelism-communication/gradient-compression-powersgd-1bit-adam.md`
+- `pretrain-index/systems/parallelism-communication/lasp-linear-attention-sequence-parallelism.md` — source `techniques/parallelism-communication/lasp-linear-attention-sequence-parallelism.md`
+- `pretrain-index/systems/parallelism-communication/moe-fine-grained-comm-overlap-comet.md` — source `techniques/parallelism-communication/moe-fine-grained-comm-overlap-comet.md`
+- `pretrain-index/systems/parallelism-communication/ncclx-ctran-host-driven-collectives.md` — source `techniques/parallelism-communication/ncclx-ctran-host-driven-collectives.md`
+- `pretrain-index/systems/parallelism-communication/parallel-track-moe-and-pt-transformers.md` — source `techniques/parallelism-communication/parallel-track-moe-and-pt-transformers.md`
+- `pretrain-index/systems/parallelism-communication/pipeline-parallelism-1f1b-interleaved.md` — source `techniques/parallelism-communication/pipeline-parallelism-1f1b-interleaved.md`
+- `pretrain-index/systems/parallelism-communication/pipeline-parallelism-zero-bubble-dualpipe.md` — source `techniques/parallelism-communication/pipeline-parallelism-zero-bubble-dualpipe.md`
+- `pretrain-index/systems/parallelism-communication/synchronous-multicluster-ai-wan-training.md` — source `techniques/parallelism-communication/synchronous-multicluster-ai-wan-training.md`
+- `pretrain-index/systems/parallelism-communication/tensor-sequence-parallelism.md` — source `techniques/parallelism-communication/tensor-sequence-parallelism.md`
+- `pretrain-index/systems/parallelism-communication/zero-fsdp-sharding.md` — source `techniques/parallelism-communication/zero-fsdp-sharding.md`
+- `pretrain-index/systems/parallelism-communication/zero-plusplus-quantized-collectives.md` — source `techniques/parallelism-communication/zero-plusplus-quantized-collectives.md`
+- `pretrain-index/systems/memory-activation-kernels/compressed-activation-checkpointing-actnn.md` — source `techniques/memory-activation-kernels/compressed-activation-checkpointing-actnn.md`
+- `pretrain-index/systems/memory-activation-kernels/flex-attention-and-regional-compile.md` — source `techniques/memory-activation-kernels/flex-attention-and-regional-compile.md`
+- `pretrain-index/systems/memory-activation-kernels/fused-chunked-cross-entropy.md` — source `techniques/memory-activation-kernels/fused-chunked-cross-entropy.md`
+- `pretrain-index/systems/memory-activation-kernels/fused-transformer-block-kernels-liger.md` — source `techniques/memory-activation-kernels/fused-transformer-block-kernels-liger.md`
+- `pretrain-index/systems/memory-activation-kernels/quantized-optimizer-states-8bit.md` — source `techniques/memory-activation-kernels/quantized-optimizer-states-8bit.md`
+- `pretrain-index/systems/memory-activation-kernels/selective-activation-checkpointing.md` — source `techniques/memory-activation-kernels/selective-activation-checkpointing.md`
+- `pretrain-index/systems/memory-activation-kernels/triton-tile-compiler-kernel-codesign.md` — source `techniques/memory-activation-kernels/triton-tile-compiler-kernel-codesign.md`
+- `pretrain-index/systems/fault-tolerance-ops/async-checkpointing-and-elastic-recovery.md` — source `techniques/fault-tolerance-ops/async-checkpointing-and-elastic-recovery.md`
+- `pretrain-index/systems/fault-tolerance-ops/checkpointless-elastic-fault-tolerance.md` — source `techniques/fault-tolerance-ops/checkpointless-elastic-fault-tolerance.md`
+- `pretrain-index/systems/fault-tolerance-ops/in-memory-p2p-and-unified-checkpointing.md` — source `techniques/fault-tolerance-ops/in-memory-p2p-and-unified-checkpointing.md`
+- `pretrain-index/systems/fault-tolerance-ops/preflight-burn-in-and-automated-remediation.md` — source `techniques/fault-tolerance-ops/preflight-burn-in-and-automated-remediation.md`
+- `pretrain-index/systems/fault-tolerance-ops/rdma-congestion-control-rail-fabrics.md` — source `techniques/fault-tolerance-ops/rdma-congestion-control-rail-fabrics.md`
+- `pretrain-index/systems/fault-tolerance-ops/silent-data-corruption-and-straggler-mitigation.md` — source `techniques/fault-tolerance-ops/silent-data-corruption-and-straggler-mitigation.md`
 
 ## Exclusions
 
-**No files were excluded.** All 40 candidates passed the safety and licensing
-review, so the excluded-file list is empty. No external papers, figures,
-datasets, weights, checkpoints, non-permissive code, or other artifact files
-were added to the draft.
+**9 of 40 assigned files were excluded.**
+
+- `parallelism-communication/ragged-shard-vescale-fsdp.md` — align_unit is unused, so the advertised block-aligned sharding is not implemented.
+- `parallelism-communication/striped-attention-loongtrain-2d-cp.md` — Padding/causal rule can leak row-zero attention despite the claimed exact mask.
+- `memory-activation-kernels/cuda-graphs-and-expandable-segments.md` — Graph capture/gradient clearing and LR update logic can produce incorrect replay behavior.
+- `memory-activation-kernels/flash-attention-4-blackwell.md` — torch.max tuple result is passed as a tensor to torch.maximum.
+- `memory-activation-kernels/flash-attention-training-backward.md` — Causal masking alone does not provide the claimed packed-document isolation.
+- `memory-activation-kernels/zero-offload-infinity-cpu-nvme.md` — Prefetch synchronization can read the CPU slot before the D2H copy completes.
+- `fault-tolerance-ops/batch-invariant-deterministic-kernels.md` — torch.mean does not implement the promised fixed reduction tree or custom dispatch.
+- `fault-tolerance-ops/slice-granularity-elastic-training.md` — Background repair is a no-op and try_rejoin is never invoked.
+- `fault-tolerance-ops/stateful-dataloader-resumption-bugs.md` — global_sample_offset is never advanced, so repeated slices repeat the same range.
+
+Excluded files were removed from the destination; the pinned source files were not modified.
 
 ## Validation results
 
-- **Commit and scope:** exact commit matched; 40 candidates found (20 + 11 + 9).
-- **Copy integrity:** all 40 destination files are raw-identical to checked-out files and commit-identical after CRLF/LF normalization
-  their source files by SHA-256 comparison; filenames and category mapping were
-  preserved. The payload contains only these 40 Markdown files.
-- **YAML/frontmatter:** all 40 files parsed successfully with PyYAML 6.0.4.
-  Custom checks for required fields, kebab-case IDs, filename/category alignment,
-  taxonomy enums, observation required fields and URLs, source entries, and
-  date formats reported **0 errors**.
-- **Markdown structure:** all 82 code-fence delimiters (41 code blocks) are
-  balanced. The 40 mirrored technique files contain no inline Markdown links.
-- **Local links:** all 7 local Markdown links across the 43 final Markdown files
-  resolve to existing files or directories. The 40 mirrored technique files
-  contain no inline Markdown links.
-- **License notices:** exact substring checks confirm that `NOTICE.md` contains
-  the complete source `LICENSE` and `deep-integration/LICENSE` payloads.
-- **Source state:** `git status --porcelain=v1` was empty after validation.
+- Mirror integrity: **31/31** files match after CRLF/LF normalization; **0 content discrepancies**.
+- YAML frontmatter: **31/31** entries parsed with required fields and matching IDs; **0 errors**.
+- Fenced Python: **31** blocks passed syntax compilation; **0 syntax errors**. Snippets were not executed.
+- General archive validation is run by the maintainer after this metadata update; final combined results are recorded in the PR description.
+- External citation targets, external licenses, and technical claims were not comprehensively network-validated. The upstream npm validation suite was not run because dependencies were not installed.
 
-## Review boundaries and unresolved issues
+## Unresolved issues and limits
 
-- The upstream `npm run validate` command was not run because its Node
-  dependencies are not installed and dependency installation was prohibited.
-  The documented PyYAML/custom checks above were used instead.
-- No network requests or artifact downloads were made. External citation URLs,
-  locator accuracy, and factual claims were not network-validated.
-- Originality was assessed from the repository's CC0/clean-room declaration and
-  direct file review, not by an external plagiarism or source-code comparison.
-- No known local mirror integrity issues remain; external citation and third-party license review remains outside this contribution's scope.
+The source's CC0/clean-room declaration is the rights basis for this mirror, not an independent legal certification. External papers, repositories, datasets, and other cited materials remain under their own terms. No external artifact was downloaded or vendored as part of this mirror. Source-global frontmatter references may point to techniques outside this pillar or to excluded entries; they are not standalone-resolvable links within this contribution.
+
+## Citation version limits
+
+- Citation URLs are preserved as written. This mirror does not independently verify external paper versions, repository commits, or third-party licenses.
 
 ## Contribution rights and reuse
 
-- **Maintainer authorization (2026-12-21):** this new original research contribution is authorized by the maintainer for contribution under the archive's MITNC-1.0 license.
-- **Scope:** this archive contributes newly written explanatory prose and mirrored CC0 technique entries with attribution. No standalone upstream source files, datasets, weights, checkpoints, figures, or model artifacts are vendored. CC0 Markdown may contain code/pseudocode snippets; external code originality and license review remains outside this contribution's scope.
-- **Upstream rights:** linked papers, repositories, datasets, and other third-party materials remain under their original licenses and are not relicensed by MITNC-1.0. ArXiv open access is not treated as a reuse license.
-- **Attribution:** preserve the source links, version/commit pins, and license notices in this file and in the linked upstream materials.
-
-## Mirror scope notes
-
-- **Line-ending note:** mirrored files are raw-identical to checked-out files and commit-identical after CRLF/LF normalization.
-- **Graph reference scope:** technique frontmatter may reference techniques outside the mirrored pillar. Those targets are source-global references to the full pretrain-index corpus at the pinned commit, not standalone-resolvable mirrors within this pillar.
+- **Maintainer authorization (2026-12-21):** the maintainer explicitly instructed “Mirror into our archive” in the current review session for the selected pretrain-index technique content.
+- **Scope:** newly written archive metadata is provided under **MIT + NO CLAUDE License (MITNC-1.0)**. The source declaration covers its original content and code under CC0; this mirror does not independently certify every embedded snippet. MITNC-1.0 does not relicense third-party material.
+- **Third-party materials:** cited papers, repositories, datasets, and other external works retain their original licenses. No external papers, figures, datasets, weights, checkpoints, or standalone third-party code artifacts are vendored by this contribution. Inline pseudocode is covered only by the source declaration described above and is not independently certified.
+- **Attribution:** preserve the source commit, source links, file inventory, and license notices.
 
 ## Archive license source and scope
 
-- **Archive repository:** empero-org/intelligence-archive
+- **Archive repository:** `empero-org/intelligence-archive`
 - **Archive baseline commit:** `8b3d4507b0152fabd880959b07f83f6ce4adb99f`
 - **License path:** `LICENSE`
-- **License SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
-- **Scope:** upstream mirrored technique entries remain CC0. Only newly written archive metadata is provided under MITNC-1.0; empero-org/intelligence-archive at commit 8b3d4507b0152fabd880959b07f83f6ce4adb99f (LICENSE, SHA-256 925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108) does not relicense the CC0 payload or third-party materials.
-- **Authorization reference:** maintainer instruction to mirror selected pretrain-index content into empero-org/intelligence-archive, 2026-12-21.
-
-## Final mirror validation
-
-- `python validate_mirror.py .`: `MIRRORED_TECHNIQUE_FILES 40; ERRORS 0`.
-- `python validate_deep_research.py .`: `BROKEN_LOCAL_LINKS 0`, `LOCAL_OR_DRAFT_HYGIENE 0`, `MISSING_RIGHTS 0`, `MODEL_OR_BINARY_ARTIFACTS 0`.
-- `CSV_MISSING` is an archive-wide finding and is separate from mirror validation.
-
-## External verification limits
-
-- External papers, repositories, datasets, and source bodies were not downloaded. Copied-paper-text absence, third-party code originality, external licenses, technical claims, and source locators cannot be independently certified. Local scans found no obvious copied-from markers, abstract headings, blockquotes, license headers, or artifact loaders, but this is not plagiarism verification. Maintainer authorization and historical clean-state claims remain externally unverified; current source HEAD and cleanliness were verified.
+- **Commit-blob SHA-256:** `925c682bf1dc99bfc817a2e5163c38d4a5168f71dbea25ebda3e72b18bbaf108`
+- **Checked-out CRLF file SHA-256:** `695d0b6adac688d3474c6cdc69afed3bb32561dbcef7294e2788256578be7927`
+- **Scope:** the source CC0 declaration is retained for upstream original content and code; no third-party material is relicensed. Only newly written archive metadata is provided under MITNC-1.0.
+- **Authorization reference:** maintainer instruction “Mirror into our archive” in the current review session, 2026-12-21.
