@@ -1,38 +1,29 @@
 # pretrain-index multimodal pillar mirror
 
-## Scope and source
+This directory mirrors a curated subset of technique Markdown entries from [Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index) at commit `43d662b513b47cb68180d7b075171f3bba807f06`.
 
-This mirrors the `multimodal` pillar of **Sudhendra/pretrain-index** into a new archive contribution.
+## Scope
 
-- **Source repository:** `Sudhendra/pretrain-index`
-- **Exact source commit:** `43d662b513b47cb68180d7b075171f3bba807f06`
-- **Read-only source clone:** `https://github.com/Sudhendra/pretrain-index/tree/43d662b513b47cb68180d7b075171f3bba807f06`
-- **Pillar:** `multimodal`
-- **Assigned categories:** `vision-multimodal`, `diffusion-flow-matching`, `audio-speech`, `video-world-models`, `scientific-robotics`
-- **Reviewed / mirrored / excluded:** **83 / 83 / 0** Markdown technique files
-- **Mirror layout:** `pretrain-index/multimodal/<category>/<filename>` relative to this mirror root
+| Category | Assigned | Mirrored | Excluded |
+|---|---:|---:|---:|
+| `vision-multimodal` | 22 | 22 | 0 |
+| `diffusion-flow-matching` | 19 | 16 | 3 |
+| `audio-speech` | 12 | 12 | 0 |
+| `video-world-models` | 14 | 14 | 0 |
+| `scientific-robotics` | 16 | 16 | 0 |
+| **Total** | **83** | **80** | **3** |
 
-The category counts are 22 (`vision-multimodal`), 19 (`diffusion-flow-matching`), 12 (`audio-speech`), 14 (`video-world-models`), and 16 (`scientific-robotics`). Every assigned `techniques/<category>/*.md` file at the pinned commit was reviewed in full before copying. Filenames and source bytes are preserved. Only accepted as safe original CC0 based on local review and the repository's CC0 declaration; external code originality and license review remains outside this contribution's scope Markdown and its clean-room pseudocode were mirrored; external papers, figures, datasets, weights, checkpoints, and non-permissive code artifacts were not copied.
+**3 confirmed defective or rights-review entries are excluded.** See [PROVENANCE.md](PROVENANCE.md) for the reasons and complete inventory.
 
-Metadata is provided both at pretrain-index/multimodal and in `pretrain-index/multimodal/` for archive consumers.
+Filenames and category paths are preserved for included entries under `pretrain-index/multimodal/<category>/<filename>`. Frontmatter edges are preserved as source metadata and may reference excluded or unmirrored techniques. Only the remaining technique Markdown and its inline/code-fence pseudocode are included. External papers, figures, datasets, weights, checkpoints, and external repository artifacts are not vendored.
 
-## CC0 and archive notices
+## Licensing and provenance
 
-The source repository's `LICENSE` dedicates its original content and code to **CC0 1.0 Universal**:
+The source repository dedicates its original content and code to **CC0 1.0 Universal** and describes clean-room original synthesis with independent minimal pseudocode. This is a rights basis, not an independent technical or license certification. See [PROVENANCE.md](PROVENANCE.md) for the file inventory, exclusions, and review limits, and [NOTICE.md](NOTICE.md) for the CC0 notice and archive MITNC-1.0 notice/flow-down. Cited external works retain their own licenses.
 
-- CC0 1.0: <https://creativecommons.org/publicdomain/zero/1.0/>
-- Full legal code: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
+## Validation
 
-External URLs retained in technique frontmatter are citations, not vendored external material. The archive's newly written contribution metadata is distributed under **MITNC-1.0**; the CC0 notice and complete archive MITNC-1.0 notice/flow-down are in [NOTICE.md](NOTICE.md). See [PROVENANCE.md](PROVENANCE.md) for the complete mirrored-file list, review decisions, exclusions, and validation results.
-
-## Validation summary
-
-- 83/83 assigned files reviewed and copied raw-identical to checked-out files and commit-identical after CRLF/LF normalization.
-- 83/83 YAML frontmatter mappings parsed; required fields, IDs, and categories passed.
-- 83/83 Python fenced snippets passed `ast.parse` (syntax only; snippets were not executed).
-- No embedded Markdown images, data-image payloads, base64 markers, or forbidden artifact files were found.
-- No actual local Markdown links were present in the technique files after excluding code; contribution-document local links were also checked.
-- `validate_mirror.py` reports zero errors.
-- No dependencies were installed and no external artifacts were downloaded.
-
-The complete per-file listing and review limitations are recorded in [PROVENANCE.md](PROVENANCE.md).
+- Mirror integrity: **80/80** included files match after CRLF/LF normalization; **0 content discrepancies**.
+- Frontmatter: **80/80** included entries parsed with the required fields and matching IDs.
+- Fenced Python: **80** included blocks passed syntax compilation; the snippets were not executed.
+- The general archive validator is run by the maintainer; final combined results are recorded in the PR description. External citation targets and technical claims were not comprehensively network-validated.
