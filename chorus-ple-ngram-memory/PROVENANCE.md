@@ -5,7 +5,7 @@
 - **DeepSeek Engram paper:** [arXiv:2601.07372v2](https://arxiv.org/abs/2601.07372v2), **CC BY 4.0**.
 - **Official Engram repository:** [deepseek-ai/Engram](https://github.com/deepseek-ai/Engram/tree/fb7f84a21f91223715394a33a1dc24bbfb7f788e), commit `fb7f84a21f91223715394a33a1dc24bbfb7f788e`, **Apache-2.0**, no `NOTICE` file.
 - **Chorus-grad GitHub:** [wdlctc/chorus-grad](https://github.com/wdlctc/chorus-grad/tree/31537025d012c60a9193e387844e9653491a4cdb), commit `31537025d012c60a9193e387844e9653491a4cdb`; GitHub reports **no license**, and the pinned tree has no `LICENSE`, `NOTICE`, or third-party notices.
-- **Chorus-grad Hugging Face distribution:** [wdlctc/chorus-grad](https://huggingface.co/wdlctc/chorus-grad/tree/55ae62a8f51c7501f6bdc18ba493eba0269b5c0e), SHA `55ae62a8f51c7501f6bdc18ba493eba0269b5c0e`, declaring **Apache-2.0** and containing byte-identical `src/embeddings.py`, `src/model.py`, and `src/heads.py` plus 330M/1B checkpoints. The grant is limited to the Hugging Face distribution.
+- **Chorus-grad Hugging Face distribution:** [wdlctc/chorus-grad](https://huggingface.co/wdlctc/chorus-grad/tree/55ae62a8f51c7501f6bdc18ba493eba0269b5c0e), SHA `55ae62a8f51c7501f6bdc18ba493eba0269b5c0e`, whose README line 2 explicitly declares `license: apache-2.0`, and whose normalized source hash matches GitHub at `1a3de4c6a191d31499552731dfd909067ff5dd5d4258d26cde05bbda86a57fc1`; it contains byte-identical `src/embeddings.py`, `src/model.py`, and `src/heads.py` plus 330M/1B checkpoints. The grant is limited to the Hugging Face distribution.
 - **TN-gram:** [arXiv:2606.08347](https://arxiv.org/abs/2606.08347), arXiv perpetual non-exclusive license.
 - **FactorEngram:** [arXiv:2609.35578](https://arxiv.org/abs/2609.35578), **CC BY 4.0**, no official implementation linked.
 - **Chorus paper/code:** [arXiv:2611.23386v3](https://arxiv.org/abs/2611.23386v3), **CC BY-NC-SA 4.0**; [dualverse-ai/chorus](https://github.com/dualverse-ai/chorus/tree/57c4de435014e93710404d680b4a0012e93e0659), **Apache-2.0** with `NOTICE.md` and MIT texts for nanochat/Parameter Golf.
@@ -14,6 +14,7 @@
 ## Verification performed
 
 - Inspected the official Engram demo and Chorus-grad embedding/model/evaluation files, archived configurations, README, requirements, tests, and license metadata.
+- Independently checked the Hugging Face README’s `license: apache-2.0` declaration and confirmed that normalized `src/embeddings.py` SHA-256 matches GitHub at `1a3de4c6a191d31499552731dfd909067ff5dd5d4258d26cde05bbda86a57fc1`.
 - Confirmed that Chorus-PLE constructs a 256-dimensional vector from a 64-dimensional unigram, a 64-dimensional bigram CP product, and four 32-dimensional hashed heads, reused by odd-layer adapters. This is a simplified surrogate, not a faithful implementation of full TN-gram, FactorEngram, Chorus, or official Engram.
 - Recomputed archived table sizes `226341` and `1096419`, both divisible by 3, contradicting the “prime-sized (S odd)” claim. Composite sizes do not themselves prove bad hashing, but no collision analysis is supplied.
 - Recomputed `total_train` values **182,283,008 / 182,679,040 / 184,245,632**, active served values **143,649,536 / 144,048,896 / 145,615,616**, and adapters **1,179,648 / 1,579,008 / 3,145,728**, contradicting literal identical-total-parameter wording.
