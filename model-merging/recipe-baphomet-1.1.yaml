@@ -1,0 +1,29 @@
+# Baphomet-1.1-4B reproduction recipe (linear task arithmetic with
+# per-donor coefficients from an EvoGM-style evolutionary search).
+# Same base and donors as recipe-baphomet-1.0.yaml; only weights differ.
+# Task vectors T = W_donor - W_base must be extracted first.
+# NeoHorse-1-4B keys need model.* -> model.language_model.* conversion
+# before extraction.
+base: Qwen/Qwen3.5-4B
+out: ./Baphomet-1.1-4B
+merge_method: linear
+chunk_elements: 8388608
+drop_caches: true
+skip_fingerprint_check: false
+tv:
+  - dir: ./Task-Vectors/Agents-A1-4B-TV
+    weight: 0.011588579043745995
+  - dir: ./Task-Vectors/DeepSeek-V4-Pro-Qwen3.5-4B-TV
+    weight: 0.203922837972641
+  - dir: ./Task-Vectors/Qwen3.8-4B-Distill-TV
+    weight: 0.5901365876197815
+  - dir: ./Task-Vectors/Qwopus3.5-4B-Coder-TV
+    weight: 0.0013365253107622266
+  - dir: ./Task-Vectors/Qwopus3.5-4B-v3-TV
+    weight: 0.2971934676170349
+  - dir: ./Task-Vectors/AREX-Turbo-TV
+    weight: 0.032303329557180405
+  - dir: ./Task-Vectors/NeoHorse-1-4B-TV
+    weight: 0.002979394979774952
+  - dir: ./Task-Vectors/tmax-4B-TV
+    weight: -0.0007424817304126918

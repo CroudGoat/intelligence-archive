@@ -1,0 +1,10 @@
+# Provenance
+
+- Contributor: CloudGoat.
+- Material contributed here: an original synthesis note (`README.md`) and two reproduction recipes (`recipe-baphomet-1.0.yaml`, `recipe-baphomet-1.1.yaml`), contributed under this repository's MITNC-1.0 license. The contributor is the author of the worked-example merges and of these notes.
+- Literature cited by arXiv identifier only (2110.06296, 2203.05482, 2205.12411, 2209.04836, 2212.04089, 2305.12827, 2306.01708, 2310.02575, 2311.03099, 2312.06795, 2403.13187, 2403.19522, 2410.03617, 2506.14126, 2506.16506, 2509.24244, 2511.21437, 2601.22285, 2605.29295); no paper text, upstream code, or third-party weights are vendored.
+- Worked-example source of record: the public model cards at <https://huggingface.co/CloudGoat/Baphomet-1.0-4B> and <https://huggingface.co/CloudGoat/Baphomet-1.1-4B>, from which donor lists, coefficients, merge settings, search cost, and benchmark tables are transcribed. The catalog table transcribes the same author's other public merge cards (Mephisto-4B-0725, AgentHorse-4B, Mephisto-1.0-4B, Mephisto-1.5-4B, Orythos-9B, Qwen3.5-0.8B-JP-RoMM-Merged, LFM2.5-1.2B-FusionJP, Qwen3-Hydra-12B) as of 2026-12-21; several cards report benchmarks as in progress or omit them, which the table states rather than filling in.
+- Weights are NOT redistributed in this archive. The merged weights remain on Hugging Face under the terms stated there (apache-2.0 metadata), and the base model (`Qwen/Qwen3.5-4B`) and each donor model remain governed by their own licenses. Nothing here relicenses third-party weights.
+- Merge tool: GoatMerge, <https://github.com/CroudGoat/GoatMerge>.
+- Base fingerprint recorded at merge time: `62de7a218d003afe6dffca82532c20150488b68ec629e72f9b50a0615dd7c8c5`.
+- Verification limits: benchmark numbers are the author's small-sample runs (n=50-180) under identical prompts/settings for base and merges; the 1.1 fitness-set score is selection-biased by construction, and the 1.1-over-1.0 difference on the 180-item test is within noise. None of these numbers has been independently replicated.
