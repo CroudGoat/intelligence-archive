@@ -59,6 +59,7 @@ Content is added incrementally. Current topic folders include:
 - [RWKV](rwkv/), [sliding window attention foundations](swa-foundations/) and [systems/evaluation](swa-systems/), and [sparse attention families](sparse-attention/) — recurrent inference, local attention, and verified sparse-attention mechanisms.
 - [Residual stream foundations](residual-foundations/), [Block Attention Res and ResFormer](block-attention-res/), [MHAR and MSAR](mhar-msar/), [MUDD and MUDDFormer](mudd-family/), and [mHC residual stabilization](mhc-residual/) — residual-stream theory, architecture variants, and stabilization research.
 - [Pretrain-index mirror](pretrain-index/) — curated technique entries by pillar with source commits, exclusion records, provenance, and license notices.
+- [Galaxy-LM](galaxy-lm/) — original C/C++ + CUDA 12.6 architecture combining Local+Global `M=256` `ReLU(s)²` attention, `K=3` all-layer looping, every-layer symmetric `INT8` `8×8` sparse grids, and `G-Opt v1` (`841.23M` unique / `2.52B` eff. inside `5.92 GiB` VRAM on RTX 4060 Ti).
 
 Each topic folder includes a README and PROVENANCE with source/version/license details and contribution-rights statements.  
 
