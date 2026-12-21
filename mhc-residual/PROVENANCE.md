@@ -14,7 +14,7 @@
 
 ### Original contribution
 
-The original prose and original standard-library example/test are contributed under the archive's MITNC-1.0 convention, within the authorization described above. The archive license does not relicense linked papers, repositories, datasets, images, models, or other third-party materials. ArXiv open access and an arXiv non-exclusive distribution notice are not treated as Creative Commons or public-domain reuse licenses.
+Newly written explanatory prose and the original standard-library example/test are contributed under the archive's MITNC-1.0 convention, within the authorization described above. The archive license does not relicense linked papers, repositories, datasets, images, models, or other third-party materials. ArXiv open access and an arXiv non-exclusive distribution notice are not treated as Creative Commons or public-domain reuse licenses.
 
 - Attribution: preserve the source links, version/commit pins, and license notices recorded here and in the linked upstream materials.
 
