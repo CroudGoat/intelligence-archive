@@ -52,6 +52,7 @@ Content is added incrementally. Current topic folders include:
 - [Activation steering](activation-steering/), [energy-based fine-tuning](energy-based-fine-tuning/), and [classic energy-based models](classic-energy-based-models/).
 - [Abliteration](abliteration/), [refusal mechanisms](refusal-mechanisms/), [refusal-removal methods](refusal-removal-methods/), and [abliteration evaluation](abliteration-evaluation/).
 - [Inference systems](inference-systems/), [large-scale MoE](large-scale-moe/), [quantization](quantization/), and [serving economics](serving-economics/).
+- [Dense to MoE](dense-to-moe/) — converting dense checkpoints into mixture-of-experts models, with method map, evidence, and reproduction limits.
 - [Latent feedback](latent-feedback/), [looped and recurrent transformers](looped-transformers/), and [YOCO and cross-layer KV-cache sharing](yoco/) — consolidated research notes, implementation provenance, and original examples.
 - [Kernel optimization](kernel-optimization/), [profiling and debugging](kernel-profiling-debugging/), and [rigorous benchmarking](kernel-benchmarking/) — compilation, memory-hierarchy, profiling, correctness, and reproducibility research.
 - [Linear attention foundations](linear-attention-foundations/), [FLA, DeltaNet, and GDN](linear-attention-fla-gdn/), and [evaluation and serving](linear-attention-evaluation/) — recurrence theory, implementations, scaling, and counterevidence.
