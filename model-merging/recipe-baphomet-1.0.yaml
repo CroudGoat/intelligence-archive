@@ -1,0 +1,30 @@
+# Baphomet-1.0-4B GoatMerge configuration (linear task arithmetic).
+# Inputs: CloudGoat/Qwen3.5-4B-Finetune-Models-Task-Vectors
+# rev 7070d18041fd8f553178df6fc0a725c29bf20cf1 (all eight task
+# vectors, including tmax-4B-TV; see README.md for extraction
+# details and limits). NeoHorse-1-4B
+# keys need model.* -> model.language_model.* conversion before
+# extraction. Merge-time donor revisions were not recorded.
+base: Qwen/Qwen3.5-4B
+out: ./Baphomet-1.0-4B-k8
+merge_method: linear
+chunk_elements: 8388608
+drop_caches: true
+skip_fingerprint_check: false
+tv:
+  - dir: ./Task-Vectors/Agents-A1-4B-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/DeepSeek-V4-Pro-Qwen3.5-4B-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/Qwen3.8-4B-Distill-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/Qwopus3.5-4B-Coder-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/Qwopus3.5-4B-v3-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/AREX-Turbo-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/NeoHorse-1-4B-TV
+    weight: 0.1375
+  - dir: ./Task-Vectors/tmax-4B-TV
+    weight: 0.1375
